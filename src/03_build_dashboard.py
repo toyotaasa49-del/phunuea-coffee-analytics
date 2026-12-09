@@ -43,3 +43,7 @@ payload = "window.DASH=" + json.dumps(D, ensure_ascii=False, separators=(",", ":
 html = (ROOT / "src" / "dashboard_template.html").read_text(encoding="utf-8").replace("/*__DATA__*/", payload, 1)
 (OUT / "PhuNuea_Dashboard.html").write_text(html, encoding="utf-8")
 print("dashboard size KB", round(len(html.encode()) / 1024))
+# GitHub Pages (main branch, /docs): สำเนาเดียวกันสำหรับลิงก์ออนไลน์สาธารณะ
+PAGES = ROOT / "docs"; PAGES.mkdir(exist_ok=True)
+(PAGES / "index.html").write_text(html, encoding="utf-8")
+(PAGES / ".nojekyll").write_text("", encoding="utf-8")

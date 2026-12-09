@@ -306,7 +306,7 @@ if shot.exists():
     pic = img(sl, shot, Inches(0.5), Inches(1.35), h=Inches(4.6)); pic.line.color.rgb = RGBColor(0xC8, 0xC8, 0xC8)
     tb(sl, Inches(0.5), Inches(6.0), Inches(6), Inches(0.3), "ภาพหน้าภาพรวม (KPI + การ์ดคำตอบ 5 ข้อ) จากการเปิดใช้งานจริง", 10, False, MUTED)
 bullets(sl, Inches(6.75), Inches(1.35), Inches(6.2), Inches(3.3), [
-    ("ออนไลน์:", "claude.ai/artifact/3v7rdJh317Md69qAhadkfF"),
+    ("ออนไลน์:", "toyotaasa49-del.github.io/phunuea-coffee-analytics (ไม่ต้องล็อกอิน)"),
     ("ออฟไลน์ (สำรอง):", "ดับเบิลคลิก 03_Dashboard/PhuNuea_Dashboard.html (Chrome/Edge) ไม่ต้องติดตั้ง"),
     ("นำทาง:", "ภาพรวม → การ์ดคำตอบ (1 คลิก) → หน้ารายละเอียด What/So What/Now What; breadcrumb + ลิงก์กลับภาพรวมทุกหน้า"),
     ("ตัวกรอง:", "สาขา ทำเล ช่วงวันที่ ประเภทสินค้า ช่องทาง + รีเซ็ต; ข้อความสรุปคำนวณใหม่ตามตัวกรอง"),

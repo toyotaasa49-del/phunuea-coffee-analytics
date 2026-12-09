@@ -9,12 +9,13 @@
 | **1. Data** | `01_Data/Sales_cleaned.csv` (18,000 แถว 39 คอลัมน์), `Branches_cleaned.csv`, `Products_cleaned.csv`, `PhuNuea_cleaned.xlsx` (ทุกตาราง + CleaningLog + Reconciliation), **ไฟล์ทดสอบขนาดเล็ก** `Sales_sample_200.csv` |
 | **2. Method** | `02_Method/Data_Dictionary.csv`, `Method_Evidence.xlsx` (Data Dictionary, โปรไฟล์ก่อน–หลัง, Cleaning Log, Reconciliation, ผล EDA), `quality_*.csv`, `cleaning_log.csv`, `reconciliation.csv`, **`fk_check_before_after.csv`, `domain_check_before_after.csv`, `stats_impact_before_after.csv`, `1_2_before_after.png`**, `eda/*.png|csv`, **`EDA_Insights.md`, `Method_Report.md`**, สคริปต์ใน `src/` |
 | **3. Dashboard** | `03_Dashboard/PhuNuea_Dashboard.html` (ไฟล์เดียว ออฟไลน์, มี breadcrumb) + `User_Manual_Infographic.png/.pdf` (คู่มือ 1 หน้า) + `evidence/performance_test.md` |
+| **Online** | `docs/index.html` = สำเนาแดชบอร์ดสำหรับ GitHub Pages (สร้างโดย 03_build_dashboard.py) |
 | **4. Presentation** | `04_Presentation/PhuNuea_Presentation.pptx` (17 สไลด์) + หลักฐาน `03_Results/*.csv|png`, `Q1-Q5_Results.xlsx`, `results.json` |
 
 **สำหรับกรรมการ:** เริ่มที่ `QUICK_GUIDE_กรรมการ.md` (จับคู่เกณฑ์ → ไฟล์หลักฐาน)
 
 ## วิธีเปิดแดชบอร์ด
-**ออนไลน์:** https://claude.ai/artifact/3v7rdJh317Md69qAhadkfF (ต้องให้เจ้าของแชร์สิทธิ์ก่อน) · **ออฟไลน์ (สำรอง):** ไฟล์ด้านล่าง
+**ออนไลน์ (ไม่ต้องล็อกอิน):** https://toyotaasa49-del.github.io/phunuea-coffee-analytics/ · **ออนไลน์สำรอง:** https://claude.ai/artifact/3v7rdJh317Md69qAhadkfF · **ออฟไลน์ (สำรอง):** ไฟล์ด้านล่าง
 
 ดับเบิลคลิก `03_Dashboard/PhuNuea_Dashboard.html` → เปิดด้วย Chrome หรือ Edge (ไม่ต้องติดตั้ง/ไม่ต้องใช้อินเทอร์เน็ต)
 - เมนูบน: ภาพรวม · ข้อ 1–5 · ข้อมูล (ค้นหา/ส่งออก CSV) · คุณภาพข้อมูล (Cleaning log + ทดสอบความเร็ว)
