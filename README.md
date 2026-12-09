@@ -15,8 +15,8 @@
 | `01_Data/` | ข้อมูลที่ทำความสะอาดแล้ว: `Sales_cleaned.csv` (18,000 แถว 39 คอลัมน์), `Branches_cleaned.csv`, `Products_cleaned.csv`, `PhuNuea_cleaned.xlsx`, ไฟล์ตัวอย่าง `Sales_sample_200.csv` |
 | `02_Method/` | วิธีทำและหลักฐาน: `Method_Report.md`, `cleaning_log.csv`, `reconciliation.csv`, ตรวจก่อน–หลัง (`quality_*`, `fk_check_*`, `domain_check_*`, `stats_impact_*`, `1_2_before_after.png`), `Data_Dictionary.csv`, `Method_Evidence.xlsx`, EDA ใน `eda/` + `EDA_Insights.md` |
 | `03_Results/` | คำตอบ 5 ข้อ: ตารางและกราฟ `Q1–Q5_*`, `Q1-Q5_Results.xlsx`, `results.json` |
-| `04_Dashboard/` | `PhuNuea_Dashboard.html`, คู่มือ 1 หน้า `User_Manual_Infographic.png/.pdf`, ผลทดสอบความเร็ว `evidence/performance_test.md` |
-| `05_Presentation/` | สไลด์ 10 หน้า `PhuNuea_Presentation.pptx/.pdf`, ภาคผนวกตอบคำถาม `PhuNuea_Appendix_QA.pptx/.pdf`, สคริปต์พูด `Presentation_Script.pdf` (ฉบับถือพูด) + `.md` |
+| `04_Dashboard/` | `PhuNuea_Dashboard.html`, คู่มือ 1 หน้า `User_Manual_Infographic.png/.pdf`, ผลทดสอบความเร็ว `evidence/` (ผลทดสอบความเร็ว + ภาพหน้าจอ) |
+| `05_Presentation/` | สไลด์ 10 หน้า `PhuNuea_Presentation.pptx/.pdf`, ภาคผนวกตอบคำถาม `PhuNuea_Appendix_QA.pptx/.pdf`, สคริปต์พูดฉบับถือพูด `Presentation_Script.pdf` |
 | `src/` | โค้ด 8 ไฟล์ (01–08) |
 | `raw/` | ข้อมูลต้นฉบับ (ไม่แก้ไข) |
 | `docs/`, `index.html` | สำเนาแดชบอร์ดสำหรับเว็บออนไลน์ (GitHub Pages) |

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """สคริปต์นำเสนอฉบับพกพา -> 05_Presentation/Presentation_Script.pdf
-อ่านโน้ตพูดจาก PhuNuea_Presentation.pptx, คำถามจาก Presentation_Script.md, ภาพสไลด์จาก PhuNuea_Presentation.pdf
+อ่านโน้ตพูดจาก PhuNuea_Presentation.pptx และภาพสไลด์จาก PhuNuea_Presentation.pdf (คำถาม-คำตอบอยู่ในไฟล์นี้)
 แล้วพิมพ์เป็น PDF ด้วย Microsoft Edge / Chrome แบบ headless"""
 import base64, html, re, subprocess, sys
 from pathlib import Path
@@ -8,7 +8,7 @@ from pptx import Presentation
 from pptx.util import Inches
 
 ROOT = Path(__file__).resolve().parents[1]; OUT = ROOT / "05_Presentation"
-PPTX, SLIDES_PDF, MD = OUT / "PhuNuea_Presentation.pptx", OUT / "PhuNuea_Presentation.pdf", OUT / "Presentation_Script.md"
+PPTX, SLIDES_PDF = OUT / "PhuNuea_Presentation.pptx", OUT / "PhuNuea_Presentation.pdf"
 esc = html.escape
 
 # ---- โน้ตพูด + ชื่อสไลด์
@@ -38,8 +38,16 @@ if SLIDES_PDF.exists():
         thumbs[i] = "data:image/png;base64," + base64.b64encode(png).decode()
 
 # ---- คำถามที่คาดว่าจะถูกถาม
-md = MD.read_text(encoding="utf-8")
-QA = re.findall(r"\*\*ถาม:\*\* (.+?)  \n\*\*ตอบ:\*\* (.+?)  \n_เปิดหลักฐาน: (.+?)_\n", md)
+# (คำถาม, คำตอบ, หลักฐาน) — เลขหน้าอ้างอิงไฟล์ PhuNuea_Appendix_QA
+QA = [("ทำไมไม่ลบแถวที่มีปัญหาทิ้งทั้งหมด?", "ลบเฉพาะแถวซ้ำ 36 แถว ที่เหลือติดป้าย (is_valid_fin / is_valid_branch) เพื่อใช้ข้อมูลให้มากที่สุด ตรวจย้อนได้ใน cleaning_log.csv", "ภาคผนวก หน้า 3–4"),
+      ("ส่วนลดที่ไม่ตรงกับโปรโมชั่นแก้อย่างไร?", "ยึด Promotion ตามคู่มือ (ปกติ 0, นักเรียน 10%, วันพิเศษ 15%, ฤดูกาล 20%) แก้ 36 แถว · ส่วนต่างยอดขายสุทธิก่อน–หลังทำความสะอาดทั้งหมด (1,856,605 → 1,853,800 บาท) อธิบายทีละสาเหตุใน reconciliation.csv", "ภาคผนวก หน้า 3"),
+      ("ทำไมเทียบเป็นต่อวัน ไม่ใช้ยอดรวม?", "จำนวนวันไม่เท่ากัน (จันทร์ 53 วัน วันอื่น 52) และช่วงโปรยาวไม่เท่ากัน การหารด้วยจำนวนวันจึงยุติธรรมกว่า", "ภาคผนวก หน้า 2"),
+      ("ทำไมใช้ Spearman?", "คะแนนเป็นอันดับ 1–5 จึงใช้ Spearman (−0.44) เป็นหลัก Pearson (−0.49) ยืนยันทิศทางเดียวกัน ทั้งคู่ลบระดับปานกลาง", "ภาคผนวก หน้า 6, 13"),
+      ("วันหยุดของแต่ละสาขาคือวันไหน?", "กำแพงเพชร อาทิตย์ · น่าน พุธ · ลำปาง เสาร์ · เชียงราย พุธ · เชียงใหม่ อาทิตย์ · แพร่ อังคาร", "ภาคผนวก หน้า 10"),
+      ("โปรโมชั่นทำให้กำไรลดจริงหรือ?", "เป็นความสัมพันธ์ ไม่ใช่เหตุและผล เพราะไม่มีกลุ่มควบคุม จึงเสนอทดลอง A/B ก่อนตัดสินใจถาวร", "ภาคผนวก หน้า 11–12"),
+      ("ถ้าเว็บออนไลน์ใช้ไม่ได้?", "เปิด 04_Dashboard/PhuNuea_Dashboard.html บนเครื่องได้ทันที หรือรัน run_all.ps1 สร้างใหม่ทั้งหมด", "ไฟล์ 04_Dashboard/PhuNuea_Dashboard.html"),
+      ("พิสูจน์ความเร็วอย่างไร?", "วัดด้วย performance.now() กดปุ่มทดสอบให้ดูสดได้ ผลอยู่ใน performance_test.md ข้อมูลคำนวณล่วงหน้า ไม่ใช้ไลบรารีภายนอก", "ภาคผนวก หน้า 15"),
+      ("ใช้ AI ช่วยตรงไหน?", "ใช้ช่วยแนะนำโค้ดตามที่กติกาอนุญาต ทีมเข้าใจและอธิบายได้ทุกขั้น และตรวจตัวเลขทุกตัวด้วย reconciliation, assert ในโค้ด และการคำนวณซ้ำจากข้อมูลดิบ", "02_Method/reconciliation.csv")]
 
 css = """
 @page { size: A4; margin: 12mm 12mm 14mm 12mm; }
