@@ -39,6 +39,24 @@ D = dict(
     unknownBranchRows=int((~s.is_valid_branch).sum()), ratedMissing=int((~s.IsRated).sum()),
     log=log.to_dict("records"), recon=rec.to_dict("records"),
 )
+# ---- หลักฐาน EDA + การเตรียมข้อมูล (แสดงในหน้า "สำรวจข้อมูล" และ "คุณภาพข้อมูล") — อ่านจากไฟล์ผลลัพธ์ชุดเดียวกัน
+M, E = ROOT / "02_Method", ROOT / "02_Method" / "eda"
+rd = lambda p, **k: (lambda d: d.astype(object).where(d.notna(), ""))(pd.read_csv(p, encoding="utf-8-sig", **k))
+ins = [l for l in (M / "EDA_Insights.md").read_text(encoding="utf-8").splitlines() if l.startswith("| ") and l[2:3].isdigit()]
+ins = [[c.strip() for c in l.strip("|").split("|")] for l in ins]
+miss = rd(E / "missing_by_field.csv"); miss.columns = ["field", "missing_pct"]
+D["eda"] = dict(
+    desc=rd(E / "descriptive_stats.csv").to_dict("records"),
+    outliers=rd(E / "outliers.csv").to_dict("records"),
+    missing=miss.to_dict("records"),
+    insights=[dict(n=r[0], what=r[1], num=r[2], now=r[3]) for r in ins],
+)
+D["prep"] = dict(
+    fk=rd(M / "fk_check_before_after.csv").to_dict("records"),
+    domain=rd(M / "domain_check_before_after.csv").to_dict("records"),
+    impact=rd(M / "stats_impact_before_after.csv").to_dict("records"),
+    dict=rd(M / "Data_Dictionary.csv").to_dict("records"),
+)
 payload = "window.DASH=" + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + ";"
 html = (ROOT / "src" / "dashboard_template.html").read_text(encoding="utf-8").replace("/*__DATA__*/", payload, 1)
 (OUT / "PhuNuea_Dashboard.html").write_text(html, encoding="utf-8")

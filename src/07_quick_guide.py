@@ -56,7 +56,7 @@ y = 72.5
 head(4, y, "3", "อยากดูอะไร → เปิดไฟล์ไหน")
 rows = [("ข้อมูล", "ทำความสะอาดอย่างไร", "02_Method/cleaning_log.csv (เหตุผลทุกขั้น) · 1_2_before_after.png · reconciliation.csv"),
         ("", "", "ข้อมูลพร้อมใช้ 01_Data/Sales_cleaned.csv · คำอธิบายตัวแปร 02_Method/Data_Dictionary.csv"),
-        ("สำรวจ", "สถิติ แนวโน้ม ความสัมพันธ์", "02_Method/eda/ · 02_Method/EDA_Insights.md"),
+        ("สำรวจ", "สถิติ แนวโน้ม ความสัมพันธ์", "แดชบอร์ดหน้า \"สำรวจข้อมูล\" · 02_Method/eda/"),
         ("คำตอบ", "ผลวิเคราะห์ 5 ข้อ", "03_Results/ (ตาราง + กราฟ ข้อ 1–5) · Q1-Q5_Results.xlsx"),
         ("ระบบ", "แดชบอร์ดและวิธีใช้", "ลิงก์ด้านบน · 04_Dashboard/User_Manual_Infographic.pdf"),
         ("", "ผลทดสอบความเร็ว", "04_Dashboard/evidence/performance_test.md · ปุ่มทดสอบในแดชบอร์ด"),

@@ -41,6 +41,9 @@ main{padding:16px;max-width:1400px;margin:0 auto}
 .kpi .v{font-size:24px;font-weight:700;color:var(--c1)}
 .kpi .l{color:var(--muted);font-size:12.5px}
 .kpi .s{font-size:11.5px;color:var(--muted)}
+.fig{margin:0}.fig img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}.fig figcaption b{color:var(--ink,inherit)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}.dl a{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:inherit}.dl a:hover{border-color:var(--acc,#2F6B4F)}.dl small{display:block;color:var(--muted);font-size:12px}
 .qlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .qlinks a{display:block;padding:12px;border-radius:10px;background:var(--accent-soft);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
 .qlinks a b{display:block;color:var(--c1)}
@@ -132,6 +135,7 @@ footer{color:var(--muted);font-size:11.5px;padding:12px 16px;text-align:center}
     <a href="#q4" data-p="q4">4 โปรโมชั่น</a>
     <a href="#q5" data-p="q5">5 บริการ</a>
     <a href="#data" data-p="data">🔎 ข้อมูล</a>
+    <a href="#eda" data-p="eda">📊 สำรวจข้อมูล</a>
     <a href="#quality" data-p="quality">✅ คุณภาพข้อมูล</a>
   </nav>
   <div class="filters" id="filters">
@@ -227,12 +231,53 @@ footer{color:var(--muted);font-size:11.5px;padding:12px 16px;text-align:center}
     <div class="tw" id="dTbl" style="max-height:600px"></div>
   </div>
 </section>
+<!-- ============ EDA ============ -->
+<section class="page" id="p-eda">
+  <a class="backtop" href="#overview">← กลับหน้าภาพรวม</a>
+  <h2>สำรวจข้อมูล (EDA) — ข้อมูลทั้งปี ไม่ขึ้นกับตัวกรอง</h2>
+  <p class="muted">ที่มา: Sales_cleaned.csv v1.0 · 1 ธ.ค. 2568 – 30 พ.ย. 2569 (365 วัน) · 18,000 รายการ × 39 คอลัมน์ · ตัวเลขชุดเดียวกับไฟล์ใน 02_Method/eda</p>
+  <div class="card"><h3>สรุปข้อค้นพบ 5 ข้อ → ทำอะไรต่อ</h3><div class="tw" id="eIns"></div>
+    <p class="muted" style="margin:8px 0 0">ข้อจำกัด: ข้อมูล 12 เดือน (แยกฤดูกาลกับแนวโน้มระยะยาวไม่ได้) · ไม่มีรหัสลูกค้า/ออร์เดอร์ · ความสัมพันธ์ไม่ใช่เหตุและผล · กำไรเป็นกำไรขั้นต้น</p></div>
+  <div class="card" style="margin-top:14px"><h3>สถิติเบื้องต้นของตัวแปรสำคัญ</h3><div class="tw" id="eDesc"></div>
+    <p class="muted" style="margin:8px 0 0">mean = ค่าเฉลี่ย · median = ค่ากลาง · sd = ส่วนเบี่ยงเบนมาตรฐาน · IQR = ช่วงระหว่างควอร์ไทล์ที่ 1–3 · skew &gt; 0 = หางยาวด้านขวา</p></div>
+  <div class="grid g2" style="margin-top:14px">
+    <figure class="fig card"><img loading="lazy" src="../02_Method/eda/2_2_distributions.png" alt="<b>การกระจาย:</b> histogram จำนวนต่อรายการ เวลารอ และยอดขายต่อรายการ + boxplot เวลารอรายสาขา — ส่วนใหญ่ซื้อ 1–2 หน่วย เวลารอกระจุก 5–10 นาที (เส้นแดง = 10 นาที)" onerror="this.outerHTML='<div class=state>ภาพนี้เปิดได้จากไฟล์ 02_Method/eda/2_2_distributions.png</div>'"><figcaption><b>การกระจาย:</b> histogram จำนวนต่อรายการ เวลารอ และยอดขายต่อรายการ + boxplot เวลารอรายสาขา — ส่วนใหญ่ซื้อ 1–2 หน่วย เวลารอกระจุก 5–10 นาที (เส้นแดง = 10 นาที)</figcaption></figure>
+    <figure class="fig card"><img loading="lazy" src="../02_Method/eda/2_1_category_shares.png" alt="<b>สัดส่วนหมวด:</b> รายการขายตามประเภทสินค้า โปรโมชั่น และช่องทาง — กาแฟ 59.4% · ราคาปกติ 64.6% · หน้าร้าน 79.6%" onerror="this.outerHTML='<div class=state>ภาพนี้เปิดได้จากไฟล์ 02_Method/eda/2_1_category_shares.png</div>'"><figcaption><b>สัดส่วนหมวด:</b> รายการขายตามประเภทสินค้า โปรโมชั่น และช่องทาง — กาแฟ 59.4% · ราคาปกติ 64.6% · หน้าร้าน 79.6%</figcaption></figure>
+    <figure class="fig card"><img loading="lazy" src="../02_Method/eda/2_3_monthly_trend.png" alt="<b>แนวโน้มเวลา:</b> ยอดขายรายวัน + ค่าเฉลี่ยเคลื่อนที่ 7/30 วัน และค่าเฉลี่ยต่อวันรายเดือน (สีส้ม = เดือนโปรฤดูกาล) · แกนเริ่มที่ 0" onerror="this.outerHTML='<div class=state>ภาพนี้เปิดได้จากไฟล์ 02_Method/eda/2_3_monthly_trend.png</div>'"><figcaption><b>แนวโน้มเวลา:</b> ยอดขายรายวัน + ค่าเฉลี่ยเคลื่อนที่ 7/30 วัน และค่าเฉลี่ยต่อวันรายเดือน (สีส้ม = เดือนโปรฤดูกาล) · แกนเริ่มที่ 0</figcaption></figure>
+    <figure class="fig card"><img loading="lazy" src="../02_Method/eda/2_3_correlation.png" alt="<b>ความสัมพันธ์:</b> Spearman ระหว่างตัวแปรตัวเลข — เวลารอกับความพึงพอใจ −0.44 (ลบระดับปานกลาง) · จำนวนกับยอดขาย +0.87 (ตามคาด)" onerror="this.outerHTML='<div class=state>ภาพนี้เปิดได้จากไฟล์ 02_Method/eda/2_3_correlation.png</div>'"><figcaption><b>ความสัมพันธ์:</b> Spearman ระหว่างตัวแปรตัวเลข — เวลารอกับความพึงพอใจ −0.44 (ลบระดับปานกลาง) · จำนวนกับยอดขาย +0.87 (ตามคาด)</figcaption></figure>
+    <figure class="fig card"><img loading="lazy" src="../02_Method/eda/2_3_scatter_wait_satisfaction.png" alt="<b>คู่ตัวแปรสำคัญ:</b> เวลารอ vs ความพึงพอใจ (jitter ลดการทับกัน) — รอนานขึ้น 1 นาที คะแนนลดประมาณ 0.1" onerror="this.outerHTML='<div class=state>ภาพนี้เปิดได้จากไฟล์ 02_Method/eda/2_3_scatter_wait_satisfaction.png</div>'"><figcaption><b>คู่ตัวแปรสำคัญ:</b> เวลารอ vs ความพึงพอใจ (jitter ลดการทับกัน) — รอนานขึ้น 1 นาที คะแนนลดประมาณ 0.1</figcaption></figure>
+    <figure class="fig card"><img loading="lazy" src="../02_Method/eda/2_3_stratified_location_dow.png" alt="<b>แบ่งชั้น ทำเล × วัน:</b> ยอดขายเฉลี่ยต่อวันต่อสาขา — แหล่งท่องเที่ยวสูงสุดเสาร์ (1,209) · ใกล้สถานศึกษาต่ำสุดอาทิตย์ (572)" onerror="this.outerHTML='<div class=state>ภาพนี้เปิดได้จากไฟล์ 02_Method/eda/2_3_stratified_location_dow.png</div>'"><figcaption><b>แบ่งชั้น ทำเล × วัน:</b> ยอดขายเฉลี่ยต่อวันต่อสาขา — แหล่งท่องเที่ยวสูงสุดเสาร์ (1,209) · ใกล้สถานศึกษาต่ำสุดอาทิตย์ (572)</figcaption></figure>
+    <figure class="fig card"><img loading="lazy" src="../02_Method/eda/2_4_missing_pattern.png" alt="<b>รูปแบบการขาดหาย:</b> % ค่าว่าง/ไม่ถูกต้องรายฟิลด์ และการขาดร่วมกัน — ไม่มีแถวที่ขาดหลายฟิลด์พร้อมกัน จึงไม่ต้องลบทั้งแถว" onerror="this.outerHTML='<div class=state>ภาพนี้เปิดได้จากไฟล์ 02_Method/eda/2_4_missing_pattern.png</div>'"><figcaption><b>รูปแบบการขาดหาย:</b> % ค่าว่าง/ไม่ถูกต้องรายฟิลด์ และการขาดร่วมกัน — ไม่มีแถวที่ขาดหลายฟิลด์พร้อมกัน จึงไม่ต้องลบทั้งแถว</figcaption></figure>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>ค่าผิดปกติ (เกณฑ์ IQR และ |Z| &gt; 3)</h3><div class="tw" id="eOut"></div>
+      <p class="muted" style="margin:8px 0 0">ค่าที่เกิน IQR ยังอยู่ในโดเมนธุรกิจ (ซื้อจำนวนมาก/รอนานจริง) จึงคงไว้ · ค่าที่ผิดกฎธุรกิจจัดการแล้วในขั้นเตรียมข้อมูล</p></div>
+    <div class="card"><h3>ค่าว่าง/ไม่ถูกต้องรายฟิลด์ (% ของข้อมูลดิบ)</h3><div class="tw" id="eMiss"></div>
+      <p class="muted" style="margin:8px 0 0">คะแนนว่าง = ลูกค้าไม่ได้ประเมิน (ไม่แทนด้วย 0) · ใช้ข้อมูลตามตัวชี้วัด ไม่ลบทั้งแถว</p></div>
+  </div>
+</section>
 <!-- ============ QUALITY ============ -->
 <section class="page" id="p-quality">
   <a class="backtop" href="#overview">← กลับหน้าภาพรวม</a>
   <h2>คุณภาพข้อมูลและประสิทธิภาพแดชบอร์ด</h2>
-  <div class="card"><h3>บันทึกการทำความสะอาดข้อมูล (Cleaning Log)</h3><div class="tw" id="qLog"></div></div>
+  <div class="card"><h3>ดาวน์โหลดข้อมูลและหลักฐาน</h3><div class="dl">
+    <a href="../01_Data/Sales_cleaned.csv" download>⬇ Sales_cleaned.csv<small>ข้อมูลพร้อมใช้ 18,000 แถว × 39 คอลัมน์</small></a>
+    <a href="../01_Data/Sales_sample_200.csv" download>⬇ Sales_sample_200.csv<small>ไฟล์ตัวอย่างเล็กสำหรับทดสอบเร็ว</small></a>
+    <a href="../01_Data/PhuNuea_cleaned.xlsx" download>⬇ PhuNuea_cleaned.xlsx<small>ทุกตาราง + บันทึกการทำความสะอาด (Excel)</small></a>
+    <a href="../02_Method/Data_Dictionary.csv" download>⬇ Data_Dictionary.csv<small>คำอธิบายตัวแปร ชนิด หน่วย ตัวอย่าง</small></a>
+    <a href="../02_Method/Method_Evidence.xlsx" download>⬇ Method_Evidence.xlsx<small>หลักฐานก่อน–หลัง + EDA รวมเล่ม</small></a>
+    <a href="../03_Results/Q1-Q5_Results.xlsx" download>⬇ Q1-Q5_Results.xlsx<small>ตารางผลวิเคราะห์ 5 ข้อ</small></a>
+    <a href="https://github.com/toyotaasa49-del/phunuea-coffee-analytics" target="_blank" rel="noopener">↗ ซอร์สโค้ดและวิธีรันซ้ำ<small>GitHub · src/ + run_all.ps1</small></a>
+  </div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <figure class="fig card"><img loading="lazy" src="../02_Method/1_2_before_after.png" alt="<b>ก่อน–หลังทำความสะอาด:</b> จำนวนค่าผิดโดเมนรายฟิลด์ และ boxplot เวลารอ/จำนวน — ค่า 999, −5, 0, −1 หายไปหลังทำความสะอาด" onerror="this.outerHTML='<div class=state>ภาพนี้เปิดได้จากไฟล์ 02_Method/1_2_before_after.png</div>'"><figcaption><b>ก่อน–หลังทำความสะอาด:</b> จำนวนค่าผิดโดเมนรายฟิลด์ และ boxplot เวลารอ/จำนวน — ค่า 999, −5, 0, −1 หายไปหลังทำความสะอาด</figcaption></figure>
+    <div class="card"><h3>ความครบถ้วนและความสัมพันธ์ข้ามตาราง</h3><div class="tw" id="qFk"></div>
+      <h3 style="margin-top:12px">ผลกระทบต่อสถิติ (ก่อน → หลัง)</h3><div class="tw" id="qImp"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>ตรวจโดเมนค่า ก่อน–หลัง</h3><div class="tw" id="qDom"></div></div>
+  <div class="card" style="margin-top:14px"><h3>บันทึกการทำความสะอาดข้อมูล (Cleaning Log)</h3><div class="tw" id="qLog"></div></div>
   <div class="card" style="margin-top:14px"><h3>Reconciliation Note (ก่อน–หลัง)</h3><div class="tw" id="qRec"></div></div>
+  <div class="card" style="margin-top:14px"><h3>Data Dictionary (คำอธิบายตัวแปร)</h3><div class="tw" id="qDict" style="max-height:420px"></div></div>
   <div class="card" style="margin-top:14px" id="perfcard"><div class="toolbar"><h3 style="margin:0">ผลวัดประสิทธิภาพ (วัดจริงในเบราว์เซอร์นี้)</h3><button onclick="runBench()">▶ ทดสอบเปลี่ยนตัวกรอง 20 ครั้ง</button><button onclick="exportPerf()">⬇ CSV</button></div><div id="perf"></div></div>
 </section>
 </main>
@@ -568,6 +613,17 @@ function renderQuality(){
   table("qLog", [{h:"ขั้น",k:"step",t:1},{h:"ปัญหา",k:"issue",t:1},{h:"จำนวนแถว",k:"rows_affected",f:fmt0},{h:"วิธีจัดการ",k:"action",t:1},{h:"เหตุผล",k:"reason",t:1}], D.log);
   table("qRec", [{h:"ตัวชี้วัด",k:"metric",t:1},{h:"ก่อน (raw)",k:"raw_before",f:fmt2},{h:"หลัง (cleaned)",k:"cleaned_after",f:fmt2},{h:"ผลต่าง",k:"diff",f:fmt2},{h:"คำอธิบาย",k:"explain",t:1}], D.recon);
 }
+function renderEDA(){ const E=D.eda, P=D.prep; if(!E) return;
+  const n2=v=>v===""?"":fmt2(+v), n1=v=>v===""?"":fmt1(+v), n0=v=>v===""?"":fmt0(+v);
+  table("eIns", [{h:"#",k:"n",t:1},{h:"ข้อค้นพบ",k:"what",t:1},{h:"ตัวเลขอ้างอิง",k:"num",t:1},{h:"ทำอะไรต่อ",k:"now",t:1}], E.insights);
+  table("eDesc", [{h:"ตัวแปร",k:"variable",t:1},{h:"n",k:"n",f:n0},{h:"mean",k:"mean",f:n2},{h:"median",k:"median",f:n2},{h:"sd",k:"sd",f:n2},{h:"Q1",k:"q1",f:n2},{h:"Q3",k:"q3",f:n2},{h:"IQR",k:"iqr",f:n2},{h:"min",k:"min",f:n2},{h:"max",k:"max",f:n2},{h:"skew",k:"skew",f:n2}], E.desc);
+  table("eOut", [{h:"ตัวแปร",k:"variable",t:1},{h:"ขอบล่าง",k:"lower",f:n2},{h:"ขอบบน",k:"upper",f:n2},{h:"เกิน IQR (แถว)",k:"n_iqr_outliers",f:n0},{h:"%",k:"pct_iqr",f:n1},{h:"|Z|>3 (แถว)",k:"n_z_gt3",f:n0},{h:"การจัดการ",k:"handling",t:1}], E.outliers);
+  table("eMiss", [{h:"ฟิลด์",k:"field",t:1},{h:"% ว่าง/ไม่ถูกต้อง",k:"missing_pct",f:n2}], E.missing);
+  table("qFk", [{h:"ช่วง",k:"stage",t:1},{h:"แถว",k:"rows",f:n0},{h:"สาขาตรงตาราง %",k:"branch_fk_match_pct",f:n1},{h:"สินค้าตรงตาราง %",k:"product_fk_match_pct",f:n1},{h:"รหัสซ้ำ %",k:"saleid_dup_pct",f:n1},{h:"หมายเหตุ",k:"note",t:1}], P.fk);
+  table("qImp", [{h:"ตัวแปร",k:"variable",t:1},{h:"ช่วง",k:"stage",t:1},{h:"n",k:"n",f:n0},{h:"ว่าง",k:"missing",f:n0},{h:"mean",k:"mean",f:n2},{h:"sd",k:"sd",f:n2},{h:"min",k:"min",f:n2},{h:"max",k:"max",f:n2}], P.impact);
+  table("qDom", [{h:"ช่วง",k:"stage",t:1},{h:"ฟิลด์",k:"field",t:1},{h:"กฎ",k:"rule",t:1},{h:"ผิดกฎ (แถว)",k:"violations",f:n0},{h:"%",k:"violation_pct",f:n2},{h:"การจัดการหลังทำความสะอาด",k:"after_handling",t:1}], P.domain);
+  table("qDict", [{h:"ฟิลด์",k:"field",t:1},{h:"ตาราง",k:"table",t:1},{h:"คำอธิบาย",k:"description",t:1},{h:"ชนิด",k:"data_type",t:1},{h:"หน่วย/โดเมน",k:"unit_domain",t:1},{h:"ที่มา",k:"source",t:1},{h:"ตัวอย่าง",k:"example",t:1}], P.dict);
+}
 function updatePerf(){
   const el=document.getElementById("perf"); if(!el) return;
   const f=perfLog.filter(p=>p.event!=="initial"), ms=f.map(p=>p.ms).sort((a,b)=>a-b);
@@ -608,7 +664,7 @@ function toggleTheme(){ const r=document.documentElement; const dark = r.dataset
 window.addEventListener("hashchange", route);
 try{
   try{ const t=localStorage.getItem("pn-theme"); if(t) document.documentElement.dataset.theme=t; }catch(e){}
-  initFilters(); route(); renderQuality();
+  initFilters(); route(); renderQuality(); renderEDA();
   F=readFilters(); applyFilters("initial-filter"); perfLog.pop();
   perfLog.push({ts:new Date().toISOString(), event:"initial", rows:N, ms:+(performance.now()-T0).toFixed(1)}); updatePerf();
 }catch(e){ showErr("โหลดแดชบอร์ดไม่สำเร็จ: "+e.message+" — ลองเปิดไฟล์ใหม่ด้วย Chrome/Edge เวอร์ชันล่าสุด"); console.error(e); }
