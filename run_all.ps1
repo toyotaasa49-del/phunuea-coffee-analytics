@@ -9,8 +9,9 @@ foreach ($s in "01_clean","02_analysis","03_build_dashboard","04_data_dictionary
 Write-Host "== export slides PDF"
 try {
   $pp = New-Object -ComObject PowerPoint.Application
-  foreach ($n in "PhuNuea_Presentation","PhuNuea_Appendix_QA") {
-    $f = (Resolve-Path "05_Presentation\$n.pptx").Path
+  foreach ($n in "05_Presentation\PhuNuea_Presentation.pptx","..\PhuNuea_Speaker_Script\PhuNuea_Appendix_QA.pptx") {
+    if (-not (Test-Path $n)) { continue }
+    $f = (Resolve-Path $n).Path
     $d = $pp.Presentations.Open($f, $true, $false, $false); $d.SaveAs(($f -replace '\.pptx$', '.pdf'), 32); $d.Close()
   }
   $pp.Quit()

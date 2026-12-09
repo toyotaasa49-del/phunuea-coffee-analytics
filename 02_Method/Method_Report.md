@@ -1,5 +1,7 @@
 # รายงานวิธีการ (Method) — ร้านกาแฟภูเหนือ · ข้อมูล v1.0
 
+จัดทำโดย ทีม 4 อศจ.กำแพงเพชร · วิทยาลัยเทคนิคกำแพงเพชร · นายธนกฤต กระจ่างพุ่ม · นายปิยวัฒน์ วิไลสุข
+
 ## 1. Pipeline (ทำซ้ำได้: `.\run_all.ps1`)
 | ขั้น | สคริปต์ | Input → Output |
 |---|---|---|
@@ -7,7 +9,7 @@
 | 2 EDA + ภารกิจ 3 | src/02_analysis.py | Sales_cleaned → 02_Method/eda/*, 03_Results/Q1–Q5, EDA_Insights.md |
 | 3 Dashboard | src/03_build_dashboard.py | Sales_cleaned → 04_Dashboard/PhuNuea_Dashboard.html (offline) |
 | 4 Data Dictionary | src/04_data_dictionary.py | → Data_Dictionary.csv, Method_Evidence.xlsx (22 sheets), Q1-Q5_Results.xlsx |
-| 5 สไลด์ | src/05_slides.py | → 05_Presentation/PhuNuea_Presentation.pptx (10 หน้า), PhuNuea_Appendix_QA.pptx |
+| 5 สไลด์ | src/05_slides.py | → 05_Presentation/PhuNuea_Presentation.pptx (10 หน้า) |
 | 6 คู่มือ | src/06_user_manual.py | → 04_Dashboard/User_Manual_Infographic.png/.pdf |
 | 7 Quick Guide | src/07_quick_guide.py | → 00_QUICK_GUIDE_กรรมการ.png/.pdf |
 
