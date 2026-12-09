@@ -1,0 +1,41 @@
+﻿field,table,description,data_type,unit_domain,source,example
+SaleID,Sales,รหัสรายการขาย (PK) ไม่ซ้ำหลังลบแถวซ้ำ,text,S00001–S18000,ต้นฉบับ,S00001
+SaleDate,Sales,วันที่ขาย (ปรับ dd/mm/yyyy เป็น ISO),date,2025-12-01 ถึง 2026-11-30,ต้นฉบับ (ปรับรูปแบบ),2025-12-01
+SaleTime,Sales,เวลาลูกค้ามาถึงและยืนยันรายการ,time HH:MM,07:00–17:59,ต้นฉบับ,07:03
+YearMonth,Sales,ปี-เดือน ของ SaleDate,text,2025-12 … 2026-11,สร้างใหม่,2025-12
+MonthName,Sales,ชื่อเดือนภาษาไทยย่อ,text,ม.ค.–ธ.ค.,สร้างใหม่,ธ.ค.
+DayOfWeekNo,Sales,ลำดับวันในสัปดาห์,int,1=จันทร์ … 7=อาทิตย์,สร้างใหม่,1
+DayOfWeek,Sales,ชื่อวันในสัปดาห์,text,จันทร์–อาทิตย์,สร้างใหม่,จันทร์
+SaleHour,Sales,ชั่วโมงของ SaleTime,int,7–17,สร้างใหม่,16.0
+TimePeriod,Sales,ช่วงเวลาตามคู่มือ,text,เช้า 07–10:59 / กลางวัน 11–13:59 / บ่าย 14–16:59 / เย็น 17–17:59,สร้างใหม่,เช้า
+BranchID,Sales/Branches,รหัสสาขา (FK) ค่าว่าง → UNKNOWN,text,"B001–B006, UNKNOWN",ต้นฉบับ (ปรับ),B005
+BranchName,Branches,ชื่อสาขา,text,สาขากำแพงเพชร …,join,สาขาเชียงใหม่
+Province,Branches,จังหวัด,text,6 จังหวัด,join,เชียงใหม่
+LocationType,Branches,ลักษณะทำเล,text,ย่านชุมชนเมือง / แหล่งท่องเที่ยว / ใกล้สถานศึกษา / ไม่ระบุ,join,ใกล้สถานศึกษา
+OpenTime/CloseTime,Branches,เวลาเปิด–ปิด,time,07:00 / 18:00,ต้นฉบับ,07:00
+ProductID,Sales/Products,รหัสสินค้า (FK) P999 = ไม่พบใน Products,text,P001–P025 (+P999 flagged),ต้นฉบับ,P001
+ProductName,Products,ชื่อเมนู,text,อเมริกาโนเย็น …,join,อเมริกาโนเย็น
+Category,Products,ประเภทสินค้า,text,กาแฟ / ชาและมัทฉะ / โกโก้และนม / เครื่องดื่มอื่น ๆ / เบเกอรี,join,กาแฟ
+ProductType,Products,ลักษณะสินค้า,text,ร้อน / เย็น / เบเกอรี,join,เย็น
+Unit,Products,หน่วยนับ,text,แก้ว / ชิ้น,join,แก้ว
+Quantity,Sales,จำนวนสินค้าต่อรายการ (ตัดคำหน่วยออก),int,1–15 หน่วย (0/-1 flagged),ต้นฉบับ (ปรับ),1
+UnitPrice,Products,ราคาขายต่อหน่วย,float,บาท 35–95,join,55.0
+UnitCost,Products,ต้นทุนต่อหน่วย,float,บาท 14–48,join,20.0
+Promotion,Sales,ประเภทโปรโมชั่น (ข้อมูลอ้างอิงหลัก),text,ราคาปกติ / ส่วนลดนักเรียนและนักศึกษา / โปรโมชั่นวันพิเศษ / โปรโมชั่นตามฤดูกาล,ต้นฉบับ,ส่วนลดนักเรียนและนักศึกษา
+DiscountRate,Sales,อัตราส่วนลดที่กำหนดจาก Promotion,float,0.00 / 0.10 / 0.15 / 0.20,ต้นฉบับ (แก้ตามกฎ),0.1
+DiscountRate_raw,Sales,อัตราส่วนลดตามที่บันทึกเดิม (หลังแปลง %),float,0.00–0.20,ต้นฉบับ (เก็บเพื่อตรวจสอบ),0.1
+SalesChannel,Sales,ช่องทางการสั่งซื้อ (รวม Walk-in/Pre-order),text,หน้าร้าน / สั่งล่วงหน้า,ต้นฉบับ (ปรับ),หน้าร้าน
+PaymentMethod,Sales,วิธีชำระเงิน ค่าว่าง → ไม่ระบุ,text,QR Code / เงินสด / บัตรเครดิต/เดบิต / ไม่ระบุ,ต้นฉบับ (ปรับ),QR Code
+WaitingTime,Sales,ระยะเวลารอรับสินค้า (นอกโดเมน → ว่าง),int,"0–30 นาที, ว่าง",ต้นฉบับ (ปรับ),2.0
+WaitOver10,Sales,รอเกิน 10 นาทีหรือไม่,bool,True/False/ว่าง,สร้างใหม่,False
+SatisfactionScore,Sales,คะแนนพึงพอใจ ว่าง = ไม่ได้ประเมิน,int,"1–5, ว่าง",ต้นฉบับ (ปรับ),5.0
+IsRated,Sales,มีการประเมินความพึงพอใจหรือไม่,bool,True/False,สร้างใหม่,True
+GrossSales,Sales,ยอดขายก่อนส่วนลด = Quantity × UnitPrice,float,บาท,สร้างใหม่,55.0
+DiscountAmount,Sales,จำนวนเงินส่วนลด = GrossSales × DiscountRate,float,บาท,สร้างใหม่,5.5
+NetSales,Sales,ยอดขายสุทธิ = GrossSales − DiscountAmount,float,บาท,สร้างใหม่,49.5
+COGS,Sales,ต้นทุนสินค้า = Quantity × UnitCost,float,บาท,สร้างใหม่,20.0
+GrossProfit,Sales,กำไรขั้นต้น = NetSales − COGS,float,บาท,สร้างใหม่,29.5
+is_valid_branch,Sales,BranchID ถูกต้อง (ใช้กับตัวชี้วัดรายสาขา),bool,True/False,สร้างใหม่,True
+is_valid_product,Sales,ProductID พบใน Products,bool,True/False,สร้างใหม่,True
+is_valid_qty,Sales,Quantity อยู่ในช่วง 1–15,bool,True/False,สร้างใหม่,True
+is_valid_fin,Sales,ใช้ในตัวชี้วัดการเงินได้ (product & qty ถูกต้อง),bool,True/False,สร้างใหม่,True

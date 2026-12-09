@@ -1,0 +1,45 @@
+# -*- coding: utf-8 -*-
+"""
+ภารกิจที่ 4 : สร้างแดชบอร์ด HTML ไฟล์เดียว (ฝังข้อมูล ไม่ต้องใช้อินเทอร์เน็ต)
+รัน: python src/03_build_dashboard.py   -> 03_Dashboard/PhuNuea_Dashboard.html
+เปิด: ดับเบิลคลิกไฟล์ HTML (Chrome / Edge)
+"""
+import json, datetime as dt
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "03_Dashboard"; OUT.mkdir(exist_ok=True)
+s = pd.read_csv(ROOT / "01_Data" / "Sales_cleaned.csv", encoding="utf-8-sig")
+br = pd.read_csv(ROOT / "01_Data" / "Branches_cleaned.csv", encoding="utf-8-sig")
+pr = pd.read_csv(ROOT / "01_Data" / "Products_cleaned.csv", encoding="utf-8-sig")
+log = pd.read_csv(ROOT / "02_Method" / "cleaning_log.csv", encoding="utf-8-sig")
+rec = pd.read_csv(ROOT / "02_Method" / "reconciliation.csv", encoding="utf-8-sig").fillna("")
+
+PROMOS = [("ราคาปกติ", 0.0), ("ส่วนลดนักเรียนและนักศึกษา", 0.10), ("โปรโมชั่นวันพิเศษ", 0.15), ("โปรโมชั่นตามฤดูกาล", 0.20)]
+CH = ["หน้าร้าน", "สั่งล่วงหน้า"]; PAY = sorted(s.PaymentMethod.unique())
+bidx = {b: i for i, b in enumerate(br.BranchID)}; pidx = {p: i for i, p in enumerate(pr.ProductID)}
+d0 = pd.Timestamp("2025-12-01")
+nul = lambda v: [None if pd.isna(x) else int(x) for x in v]
+D = dict(
+    version="v1.0", built=dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
+    branches=[dict(id=r.BranchID, name=r.BranchName, loc=r.LocationType) for r in br.itertuples()],
+    products=[dict(id=r.ProductID, name=r.ProductName, cat=r.Category, type=r.ProductType, unit=r.Unit,
+                   price=float(r.UnitPrice), cost=float(r.UnitCost)) for r in pr.itertuples()],
+    promos=[dict(name=n, rate=r) for n, r in PROMOS], channels=CH, pays=PAY,
+    id=s.SaleID.str[1:].astype(int).tolist(),
+    d=((pd.to_datetime(s.SaleDate) - d0).dt.days).tolist(),
+    h=s.SaleTime.str[:2].astype(int).tolist(), mi=s.SaleTime.str[3:].astype(int).tolist(),
+    b=[bidx.get(x, -1) for x in s.BranchID], p=[pidx.get(x, -1) for x in s.ProductID],
+    q=s.Quantity.astype(int).tolist(), pr=s.Promotion.map({n: i for i, (n, _) in enumerate(PROMOS)}).astype(int).tolist(),
+    ch=s.SalesChannel.map({c: i for i, c in enumerate(CH)}).astype(int).tolist(),
+    pay=s.PaymentMethod.map({c: i for i, c in enumerate(PAY)}).astype(int).tolist(),
+    w=nul(s.WaitingTime), s=nul(s.SatisfactionScore), fin=s.is_valid_fin.astype(int).tolist(),
+    unknownBranchRows=int((~s.is_valid_branch).sum()), ratedMissing=int((~s.IsRated).sum()),
+    log=log.to_dict("records"), recon=rec.to_dict("records"),
+)
+payload = "window.DASH=" + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + ";"
+html = (ROOT / "src" / "dashboard_template.html").read_text(encoding="utf-8").replace("/*__DATA__*/", payload, 1)
+(OUT / "PhuNuea_Dashboard.html").write_text(html, encoding="utf-8")
+print("dashboard size KB", round(len(html.encode()) / 1024))

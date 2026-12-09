@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภูเหนือ Dashboard</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1f2a24; --muted:#5f6b64; --line:#e2ded5;
+  --c1:#2F6B4F; --c2:#C8873A; --c3:#7A4E2D; --c4:#4A7FB5; --grey:#9AA0A6; --bad:#b3402e; --good:#2F6B4F;
+  --accent-soft:#e8f0ea;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141816; --card:#1d2320; --ink:#e8ece9; --muted:#a3ada7; --line:#2f3833;
+  --c1:#5fae88; --c2:#e0a35d; --c3:#c99470; --c4:#7aa9d8; --grey:#7d858a; --accent-soft:#22302a; }}
+:root[data-theme="dark"]{ --bg:#141816; --card:#1d2320; --ink:#e8ece9; --muted:#a3ada7; --line:#2f3833;
+  --c1:#5fae88; --c2:#e0a35d; --c3:#c99470; --c4:#7aa9d8; --grey:#7d858a; --accent-soft:#22302a; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Leelawadee UI","Sarabun","Tahoma",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.brand h1{font-size:18px;margin:0}
+.brand small{color:var(--muted)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+nav a{padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--ink);border:1px solid var(--line);font-size:13px}
+nav a.active{background:var(--c1);color:#fff;border-color:var(--c1)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:8px;font-size:12.5px}
+.filters label{display:flex;flex-direction:column;color:var(--muted);gap:2px}
+.filters select,.filters input{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:120px}
+button{font:inherit;padding:5px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--c1);color:#fff;border-color:var(--c1)}
+main{padding:16px;max-width:1400px;margin:0 auto}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;gap:14px}
+.k6{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.card h3{margin:0 0 4px;font-size:15px}
+.card .sub{color:var(--muted);font-size:12px;margin-bottom:8px}
+.kpi .v{font-size:24px;font-weight:700;color:var(--c1)}
+.kpi .l{color:var(--muted);font-size:12.5px}
+.kpi .s{font-size:11.5px;color:var(--muted)}
+.qlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.qlinks a{display:block;padding:12px;border-radius:10px;background:var(--accent-soft);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+.qlinks a b{display:block;color:var(--c1)}
+.insight{background:var(--accent-soft);border-left:4px solid var(--c1);padding:10px 12px;border-radius:8px;margin:10px 0;font-size:13.5px}
+.insight b{color:var(--c1)}
+.insight ul{margin:4px 0 0 18px;padding:0}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
+th:first-child,td:first-child,td.t,th.t{text-align:left}
+.tw{overflow:auto;max-height:460px}
+.svgwrap svg{width:100%;height:auto;max-height:380px;display:block}
+svg text{fill:var(--ink);font-family:inherit}
+.muted{color:var(--muted)}
+.state{padding:30px;text-align:center;color:var(--muted)}
+#loading{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:99;font-size:16px}
+#err{display:none;background:#fde8e4;color:#7a2312;padding:10px 16px;border-bottom:1px solid #e9b8ad}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;background:var(--accent-soft);color:var(--c1)}
+.backtop{font-size:12.5px}
+footer{color:var(--muted);font-size:11.5px;padding:12px 16px;text-align:center}
+.tooltip{position:fixed;pointer-events:none;background:#222;color:#fff;padding:4px 8px;border-radius:6px;font-size:12px;display:none;z-index:50}
+@media (max-width:700px){header{position:static}main{padding:12px}h2{font-size:18px}body{overflow-wrap:anywhere}.filters select,.filters input{min-width:0;width:100%}.filters label{flex:1 1 45%}}
+@media print{header nav,.filters button,.toolbar,#perfcard{display:none}.page{display:block!important;page-break-after:always}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="loading">⏳ กำลังโหลดข้อมูลแดชบอร์ด…</div>
+<div id="err"></div>
+<header>
+  <div class="brand">
+    <div><h1>☕ แดชบอร์ดร้านกาแฟภูเหนือ</h1>
+      <small>ข้อมูล: Sales_cleaned v1.0 (18,000 รายการ) · ช่วง 1 ธ.ค. 2568 – 30 พ.ย. 2569 · หน่วยเงิน: บาท · กำไร = กำไรขั้นต้น</small></div>
+    <div style="display:flex;gap:6px">
+      <button onclick="window.print()" title="บันทึกเป็น PDF ผ่านหน้าต่างพิมพ์">🖨️ PDF</button>
+      <button onclick="toggleTheme()" title="สลับโหมดสว่าง/มืด">🌓</button>
+    </div>
+  </div>
+  <nav id="nav">
+    <a href="#overview" data-p="overview">🏠 ภาพรวม</a>
+    <a href="#q1" data-p="q1">1 ผลประกอบการ</a>
+    <a href="#q2" data-p="q2">2 สินค้า</a>
+    <a href="#q3" data-p="q3">3 วันหยุด</a>
+    <a href="#q4" data-p="q4">4 โปรโมชั่น</a>
+    <a href="#q5" data-p="q5">5 บริการ</a>
+    <a href="#data" data-p="data">🔎 ข้อมูล</a>
+    <a href="#quality" data-p="quality">✅ คุณภาพข้อมูล</a>
+  </nav>
+  <div class="filters">
+    <label>สาขา<select id="fBranch"></select></label>
+    <label>ทำเล<select id="fLoc"></select></label>
+    <label>ตั้งแต่วันที่<input type="date" id="fFrom" min="2025-12-01" max="2026-11-30" value="2025-12-01"></label>
+    <label>ถึงวันที่<input type="date" id="fTo" min="2025-12-01" max="2026-11-30" value="2026-11-30"></label>
+    <label>ประเภทสินค้า<select id="fCat"></select></label>
+    <label>ช่องทาง<select id="fCh"></select></label>
+    <button class="primary" onclick="resetFilters()">↺ รีเซ็ตตัวกรอง</button>
+    <span id="fInfo" class="muted"></span>
+  </div>
+</header>
+<main>
+<nav id="crumb" aria-label="breadcrumb" style="font-size:13px;margin:0 0 10px;color:var(--muted,#666)"></nav>
+<!-- ============ OVERVIEW ============ -->
+<section class="page" id="p-overview">
+  <div class="grid k6" id="kpis"></div>
+  <div class="card" style="margin-top:14px">
+    <h3>คำตอบหลัก 5 ข้อ (คลิกเพื่อดูรายละเอียด)</h3>
+    <div class="qlinks" id="qlinks"></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>ยอดขายสุทธิเฉลี่ยต่อวัน รายเดือน</h3><div class="sub">หน่วย: บาท/วัน (หารด้วยจำนวนวันตามปฏิทินในเดือนที่อยู่ในช่วงกรอง)</div><div class="svgwrap" id="ovTrend"></div></div>
+    <div class="card"><h3>ยอดขายสุทธิรายสาขา</h3><div class="sub">หน่วย: บาท · เรียงจากมากไปน้อย</div><div class="svgwrap" id="ovBranch"></div></div>
+  </div>
+</section>
+<!-- ============ Q1 ============ -->
+<section class="page" id="p-q1">
+  <a class="backtop" href="#overview">← กลับหน้าภาพรวม</a>
+  <h2>ข้อ 1 ผลประกอบการของร้านและสาขา</h2>
+  <div class="insight" id="q1ins"></div>
+  <div class="grid g2">
+    <div class="card"><h3>ยอดขายสุทธิ / ต้นทุน / กำไรขั้นต้น รายสาขา</h3><div class="sub">หน่วย: พันบาท</div><div class="svgwrap" id="q1chart"></div></div>
+    <div class="card"><h3>อัตรากำไรขั้นต้นรายสาขา</h3><div class="sub">% = กำไรขั้นต้นรวม ÷ ยอดขายสุทธิรวม × 100</div><div class="svgwrap" id="q1gm"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="toolbar"><h3 style="margin:0">ตารางผลประกอบการรายสาขา</h3><button onclick="exportTable('q1tbl','Q1_branch.csv')">⬇ CSV</button></div><div class="tw" id="q1tbl"></div></div>
+</section>
+<!-- ============ Q2 ============ -->
+<section class="page" id="p-q2">
+  <a class="backtop" href="#overview">← กลับหน้าภาพรวม</a>
+  <h2>ข้อ 2 การวางแผนจำหน่ายสินค้า</h2>
+  <div class="insight" id="q2ins"></div>
+  <div class="grid g2">
+    <div class="card"><h3>Top 10 เมนูยอดนิยม</h3><div class="sub">หน่วย: แก้ว/ชิ้น (จำนวนหน่วยที่ขาย)</div><div class="svgwrap" id="q2pop"></div></div>
+    <div class="card"><h3>Top 10 เมนูสร้างกำไรขั้นต้น</h3><div class="sub">หน่วย: บาท</div><div class="svgwrap" id="q2gp"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>แนวโน้มมัทฉะลาเต้ (ร้อน+เย็น) เทียบมอคค่าเย็น</h3><div class="sub">หน่วย: แก้วเฉลี่ยต่อวัน รายเดือน · เส้นประ = แนวโน้มเชิงเส้น</div><div class="svgwrap" id="q2mm"></div></div>
+  <div class="card" style="margin-top:14px"><div class="toolbar"><h3 style="margin:0">ตารางเมนูทั้งหมด</h3><input id="q2search" placeholder="ค้นหาเมนู…" oninput="renderQ2Table()"><button onclick="exportTable('q2tbl','Q2_products.csv')">⬇ CSV</button></div><div class="tw" id="q2tbl"></div></div>
+</section>
+<!-- ============ Q3 ============ -->
+<section class="page" id="p-q3">
+  <a class="backtop" href="#overview">← กลับหน้าภาพรวม</a>
+  <h2>ข้อ 3 การเลือกวันหยุดประจำสัปดาห์</h2>
+  <div class="insight" id="q3ins"></div>
+  <div class="grid g2">
+    <div class="card"><h3>กำไรขั้นต้นเฉลี่ยต่อวัน ตามวันในสัปดาห์ (สาขาที่เลือกรวมกัน)</h3><div class="sub">หน่วย: บาท/วัน · หารด้วยจำนวนวันนั้น ๆ ในช่วงที่กรอง · สีส้ม = วันต่ำสุด</div><div class="svgwrap" id="q3all"></div></div>
+    <div class="card"><h3>กำไรขั้นต้นเฉลี่ยต่อวัน: สาขา × วัน</h3><div class="sub">หน่วย: บาท/วัน · กรอบ = วันต่ำสุดของสาขา</div><div class="svgwrap" id="q3heat"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="toolbar"><h3 style="margin:0">ข้อเสนอวันหยุดแยกตามสาขา</h3><button onclick="exportTable('q3tbl','Q3_holiday.csv')">⬇ CSV</button></div><div class="tw" id="q3tbl"></div></div>
+</section>
+<!-- ============ Q4 ============ -->
+<section class="page" id="p-q4">
+  <a class="backtop" href="#overview">← กลับหน้าภาพรวม</a>
+  <h2>ข้อ 4 การทบทวนโปรโมชั่น</h2>
+  <div class="insight" id="q4ins"></div>
+  <div class="grid g2">
+    <div class="card"><h3>หน่วยเฉลี่ยต่อรายการ และอัตรากำไรขั้นต้น ตามโปรโมชั่น</h3><div class="sub">แท่ง = หน่วย/รายการ · ตัวเลข = อัตรากำไรขั้นต้น %</div><div class="svgwrap" id="q4qty"></div></div>
+    <div class="card"><h3>ส่วนต่างกำไรขั้นต้นต่อวัน เทียบวันปกตินอกฤดูกาล (%) ตามทำเล</h3><div class="sub">วันปกติ = ไม่ใช่วันที่ 5/10/15/20/25/30 และไม่ใช่เดือนฤดูกาล</div><div class="svgwrap" id="q4lift"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="toolbar"><h3 style="margin:0">โปรโมชั่น × ทำเล</h3><button onclick="exportTable('q4tbl','Q4_promo_location.csv')">⬇ CSV</button></div><div class="tw" id="q4tbl"></div></div>
+</section>
+<!-- ============ Q5 ============ -->
+<section class="page" id="p-q5">
+  <a class="backtop" href="#overview">← กลับหน้าภาพรวม</a>
+  <h2>ข้อ 5 การปรับปรุงคุณภาพการให้บริการ</h2>
+  <div class="insight" id="q5ins"></div>
+  <div class="grid g2">
+    <div class="card"><h3>% รายการที่รอเกิน 10 นาที รายสาขา</h3><div class="sub">ฐาน = รายการที่มีเวลารอถูกต้อง (0–30 นาที)</div><div class="svgwrap" id="q5br"></div></div>
+    <div class="card"><h3>คะแนนพึงพอใจเฉลี่ย ตามช่วงเวลารอ</h3><div class="sub">ฐาน = รายการที่มีคะแนน 1–5 · ตัวเลขในวงเล็บ = % ให้คะแนน ≤2</div><div class="svgwrap" id="q5sat"></div></div>
+    <div class="card"><h3>% รอเกิน 10 นาที ตามช่วงเวลาของวัน</h3><div class="sub">เช้า 07–10:59 · กลางวัน 11–13:59 · บ่าย 14–16:59 · เย็น 17–17:59</div><div class="svgwrap" id="q5per"></div></div>
+    <div class="card"><h3>% รอเกิน 10 นาที ตามช่องทาง และจำนวนหน่วยต่อรายการ</h3><div class="sub">หน่วย: %</div><div class="svgwrap" id="q5ch"></div></div>
+  </div>
+</section>
+<!-- ============ DATA ============ -->
+<section class="page" id="p-data">
+  <a class="backtop" href="#overview">← กลับหน้าภาพรวม</a>
+  <h2>ข้อมูลรายการขาย (หลังทำความสะอาด)</h2>
+  <div class="card">
+    <div class="toolbar"><input id="dSearch" placeholder="ค้นหา SaleID / เมนู / สาขา / โปรฯ…" style="min-width:260px" oninput="dataPage=0;renderData()">
+      <button onclick="exportFiltered()">⬇ ส่งออก CSV (ตามตัวกรอง)</button><span id="dCount" class="muted"></span>
+      <span style="margin-left:auto"><button onclick="dataPage=Math.max(0,dataPage-1);renderData()">‹</button> <span id="dPg"></span> <button onclick="dataPage++;renderData()">›</button></span></div>
+    <div class="tw" id="dTbl" style="max-height:600px"></div>
+  </div>
+</section>
+<!-- ============ QUALITY ============ -->
+<section class="page" id="p-quality">
+  <a class="backtop" href="#overview">← กลับหน้าภาพรวม</a>
+  <h2>คุณภาพข้อมูลและประสิทธิภาพแดชบอร์ด</h2>
+  <div class="card"><h3>บันทึกการทำความสะอาดข้อมูล (Cleaning Log)</h3><div class="tw" id="qLog"></div></div>
+  <div class="card" style="margin-top:14px"><h3>Reconciliation Note (ก่อน–หลัง)</h3><div class="tw" id="qRec"></div></div>
+  <div class="card" style="margin-top:14px" id="perfcard"><div class="toolbar"><h3 style="margin:0">ผลวัดประสิทธิภาพ (วัดจริงในเบราว์เซอร์นี้)</h3><button onclick="runBench()">▶ ทดสอบเปลี่ยนตัวกรอง 20 ครั้ง</button><button onclick="exportPerf()">⬇ CSV</button></div><div id="perf"></div></div>
+</section>
+</main>
+<footer id="foot"></footer>
+<div class="tooltip" id="tip"></div>
+<script>
+/*__DATA__*/
+"use strict";
+const T0 = performance.now();
+const D = window.DASH;                // compact columnar dataset
+const N = D.id.length;
+const DOW = ["จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์","อาทิตย์"];
+const PERIOD = ["เช้า","กลางวัน","บ่าย","เย็น"];
+const fmt0 = v => (v==null||isNaN(v))?"–":Math.round(v).toLocaleString("en-US");
+const fmt1 = v => (v==null||isNaN(v))?"–":v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});
+const fmt2 = v => (v==null||isNaN(v))?"–":v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct1 = v => (v==null||isNaN(v))?"–":fmt1(v)+"%";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const day0 = Date.UTC(2025,11,1);
+const dateStr = i => new Date(day0+i*864e5).toISOString().slice(0,10);
+const dayIdx = s => Math.round((Date.parse(s+"T00:00:00Z")-day0)/864e5);
+const perfLog = [];
+let F = {}, IDX = [], dataPage = 0;
+
+// ---------- derived per-row arrays (formulas per Dataset Guide) ----------
+const net = new Float64Array(N), cogs = new Float64Array(N), gp = new Float64Array(N), gross = new Float64Array(N);
+for (let i=0;i<N;i++){ if(!D.fin[i]) {net[i]=gross[i]=cogs[i]=gp[i]=NaN; continue;}
+  const p = D.products[D.p[i]], q=D.q[i], rate = D.promos[D.pr[i]].rate;
+  gross[i]=q*p.price; net[i]=gross[i]-gross[i]*rate; cogs[i]=q*p.cost; gp[i]=net[i]-cogs[i]; }
+const dow = i => (D.d[i])%7;           // 2025-12-01 = Monday -> 0
+const month = new Array(N); for(let i=0;i<N;i++) month[i]=dateStr(D.d[i]).slice(0,7);
+
+// ---------- filters ----------
+function opt(sel, items, all){ sel.innerHTML = `<option value="">${all}</option>`+items.map(([v,l])=>`<option value="${v}">${l}</option>`).join(""); }
+function initFilters(){
+  opt(fBranch, D.branches.map((b,i)=>[i,b.name]).concat([["-1","ไม่ระบุสาขา"]]), "ทุกสาขา");
+  opt(fLoc, [...new Set(D.branches.map(b=>b.loc))].map(l=>[l,l]), "ทุกทำเล");
+  opt(fCat, [...new Set(D.products.map(p=>p.cat))].map(c=>[c,c]), "ทุกประเภท");
+  opt(fCh, D.channels.map((c,i)=>[i,c]), "ทุกช่องทาง");
+  for (const el of [fBranch,fLoc,fFrom,fTo,fCat,fCh]) el.addEventListener("change", ()=>applyFilters("user"));
+}
+function resetFilters(){ fBranch.value=fLoc.value=fCat.value=fCh.value=""; fFrom.value="2025-12-01"; fTo.value="2026-11-30"; applyFilters("reset"); }
+function readFilters(){
+  let a=dayIdx(fFrom.value||"2025-12-01"), b=dayIdx(fTo.value||"2026-11-30");
+  if (isNaN(a)) a=0; if (isNaN(b)) b=364; a=Math.max(0,Math.min(364,a)); b=Math.max(0,Math.min(364,b));
+  return {br: fBranch.value===""?null:+fBranch.value, loc: fLoc.value||null, a, b, cat: fCat.value||null, ch: fCh.value===""?null:+fCh.value};
+}
+function applyFilters(src){
+  const t=performance.now();
+  try{
+    F = readFilters(); IDX = [];
+    if (F.a > F.b){ showErr("วันที่เริ่มต้นมากกว่าวันที่สิ้นสุด — กรุณาแก้ไขช่วงวันที่ หรือกด ↺ รีเซ็ตตัวกรอง"); }
+    else hideErr();
+    for (let i=0;i<N;i++){
+      const d=D.d[i]; if (d<F.a||d>F.b) continue;
+      if (F.br!==null && D.b[i]!==F.br) continue;
+      if (F.loc && (D.b[i]<0 || D.branches[D.b[i]].loc!==F.loc)) continue;
+      if (F.cat && (D.p[i]<0 || D.products[D.p[i]].cat!==F.cat)) continue;
+      if (F.ch!==null && D.ch[i]!==F.ch) continue;
+      IDX.push(i);
+    }
+    F.days = F.b>=F.a ? F.b-F.a+1 : 0;
+    F.dowDays = [0,0,0,0,0,0,0]; for(let d=F.a; d<=F.b; d++) F.dowDays[d%7]++;
+    fInfo.textContent = `${IDX.length.toLocaleString()} รายการ · ${F.days} วัน`;
+    render();
+  }catch(e){ showErr("เกิดข้อผิดพลาดในการคำนวณ: "+e.message+" — กด ↺ รีเซ็ตตัวกรอง"); console.error(e); }
+  const ms = performance.now()-t; perfLog.push({ts:new Date().toISOString(), event: src||"filter", rows: IDX.length, ms: +ms.toFixed(1)});
+  updatePerf();
+}
+function showErr(m){ err.style.display="block"; err.textContent="⚠️ "+m; }
+function hideErr(){ err.style.display="none"; }
+
+// ---------- aggregation ----------
+function agg(keyFn, rows=IDX){
+  const m = new Map();
+  for (const i of rows){ const k = keyFn(i); if (k===null||k===undefined) continue;
+    let o = m.get(k); if(!o){ o={lines:0,units:0,net:0,gross:0,cogs:0,gp:0,fin:0,wN:0,wSum:0,w10:0,sN:0,sSum:0,low:0}; m.set(k,o); }
+    o.lines++;
+    if (D.fin[i]){ o.fin++; o.units+=D.q[i]; o.net+=net[i]; o.gross+=gross[i]; o.cogs+=cogs[i]; o.gp+=gp[i]; }
+    const w=D.w[i]; if (w!==null){ o.wN++; o.wSum+=w; if (w>10) o.w10++; }
+    const s=D.s[i]; if (s!==null){ o.sN++; o.sSum+=s; if (s<=2) o.low++; }
+  }
+  for (const o of m.values()){ o.gm = o.net>0? o.gp/o.net*100 : NaN; o.w10p = o.wN? o.w10/o.wN*100:NaN; o.wMean=o.wN?o.wSum/o.wN:NaN; o.sMean=o.sN?o.sSum/o.sN:NaN; o.lowP=o.sN?o.low/o.sN*100:NaN; o.qpl=o.fin?o.units/o.fin:NaN; }
+  return m;
+}
+const one = (rows=IDX) => agg(()=>"all", rows).get("all") || {lines:0,units:0,net:0,gross:0,cogs:0,gp:0,fin:0,gm:NaN,w10p:NaN,wMean:NaN,sMean:NaN,sN:0,wN:0};
+const bName = i => D.b[i]<0? null : D.branches[D.b[i]].name.replace("สาขา","");
+
+// ---------- SVG charts ----------
+const tip = document.getElementById("tip");
+function tipOn(e,t){ tip.style.display="block"; tip.textContent=t; tip.style.left=(e.clientX+12)+"px"; tip.style.top=(e.clientY+12)+"px"; }
+function tipOff(){ tip.style.display="none"; }
+document.addEventListener("mousemove", e=>{ const t=e.target.closest("[data-tip]"); if(t) tipOn(e,t.dataset.tip); else tipOff(); });
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function empty(el){ document.getElementById(el).innerHTML = `<div class="state">ไม่มีข้อมูลตามตัวกรองนี้ — ลองขยายช่วงวันที่หรือกด ↺ รีเซ็ตตัวกรอง</div>`; }
+function hbar(el, items, {fmt=fmt0, color=css("--c1"), hl=null, ref=null, unit=""}={}){
+  if (!items.length || items.every(d=>!isFinite(d.v))) return empty(el);
+  const W=560, rowH=26, L=150, R=70, H=items.length*rowH+20;
+  const max = Math.max(...items.map(d=>d.v).filter(isFinite), ref||0) || 1;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  items.forEach((d,k)=>{ const y=10+k*rowH, w=Math.max(0,(d.v/max)*(W-L-R));
+    s+=`<text x="${L-6}" y="${y+16}" text-anchor="end" font-size="12">${esc(d.l)}</text>
+    <rect x="${L}" y="${y+3}" width="${w}" height="${rowH-8}" rx="3" fill="${hl&&hl(d)?css("--c2"):(d.c||color)}" data-tip="${esc(d.l)}: ${fmt(d.v)} ${unit}"></rect>
+    <text x="${L+w+4}" y="${y+16}" font-size="11.5">${fmt(d.v)}${d.extra?" "+d.extra:""}</text>`; });
+  if (ref){ const x=L+(ref/max)*(W-L-R); s+=`<line x1="${x}" x2="${x}" y1="4" y2="${H-6}" stroke="${css("--muted")}" stroke-dasharray="4 3"/><text x="${x+3}" y="${H-2}" font-size="10" fill="${css("--muted")}">เฉลี่ย ${fmt(ref)}</text>`; }
+  document.getElementById(el).innerHTML = s+"</svg>";
+}
+function vbar(el, labels, series, {fmt=fmt0, H=280, ymin=0, labelsFmt=null, colors=null, hl=null}={}){
+  const vals = series.flatMap(s=>s.v).filter(isFinite); if(!vals.length) return empty(el);
+  const W=600, L=56, B=40, T=24, R=10, max=Math.max(...vals)*1.12, min=Math.min(ymin, ...vals.map(v=>Math.min(0,v)));
+  const y = v => T+(H-T-B)*(1-(v-min)/(max-min||1));
+  const gw=(W-L-R)/labels.length, bw=Math.min(46,(gw-10)/series.length);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  for(let k=0;k<=4;k++){ const v=min+(max-min)*k/4; s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${css("--line")}"/><text x="${L-6}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="${css("--muted")}">${fmt(v)}</text>`; }
+  if (min<0) s+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="${css("--ink")}"/>`;
+  labels.forEach((lab,j)=>{ const x0=L+j*gw+(gw-bw*series.length)/2;
+    series.forEach((se,k)=>{ const v=se.v[j]; if(!isFinite(v)) return; const yy=Math.min(y(v),y(Math.max(0,min))), h=Math.abs(y(v)-y(Math.max(0,min)));
+      const col = hl&&hl(j)? css("--c2") : (colors?colors[j]:se.c);
+      s+=`<rect x="${x0+k*bw}" y="${yy}" width="${bw-2}" height="${h}" rx="2" fill="${col}" data-tip="${esc(lab)} · ${esc(se.n)}: ${fmt(v)}"/>`;
+      s+=`<text x="${x0+k*bw+bw/2-1}" y="${v>=0?yy-4:yy+h+11}" text-anchor="middle" font-size="10">${labelsFmt?labelsFmt(v,j,k):fmt(v)}</text>`; });
+    s+=`<text x="${L+j*gw+gw/2}" y="${H-B+16}" text-anchor="middle" font-size="11.5">${esc(lab)}</text>`; });
+  if (series.length>1) series.forEach((se,k)=>{ s+=`<rect x="${L+k*130}" y="2" width="10" height="10" fill="${se.c}"/><text x="${L+k*130+14}" y="11" font-size="11">${esc(se.n)}</text>`; });
+  document.getElementById(el).innerHTML=s+"</svg>";
+}
+function line(el, labels, series, {fmt=fmt0, H=280, trend=false}={}){
+  const vals=series.flatMap(s=>s.v).filter(isFinite); if(!vals.length) return empty(el);
+  const W=640, L=56, B=40, T=14+series.length*16, R=14, max=Math.max(...vals)*1.1, min=Math.min(0,...vals);
+  const x=j=>L+(labels.length===1?(W-L-R)/2:j*(W-L-R)/(labels.length-1)), y=v=>T+(H-T-B)*(1-(v-min)/(max-min||1));
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  for(let k=0;k<=4;k++){ const v=min+(max-min)*k/4; s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${css("--line")}"/><text x="${L-6}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="${css("--muted")}">${fmt(v)}</text>`; }
+  labels.forEach((l,j)=>{ s+=`<text x="${x(j)}" y="${H-B+16}" font-size="10.5" text-anchor="middle">${esc(l)}</text>`; });
+  series.forEach((se,k)=>{ const pts=se.v.map((v,j)=>isFinite(v)?`${x(j)},${y(v)}`:null).filter(Boolean).join(" ");
+    s+=`<polyline points="${pts}" fill="none" stroke="${se.c}" stroke-width="2.4"/>`;
+    se.v.forEach((v,j)=>{ if(isFinite(v)) s+=`<circle cx="${x(j)}" cy="${y(v)}" r="3.5" fill="${se.c}" data-tip="${esc(labels[j])} · ${esc(se.n)}: ${fmt(v)}"/>`; });
+    if (trend && se.v.length>2){ const xs=se.v.map((_,j)=>j), n=xs.length, mx=(n-1)/2, my=se.v.reduce((a,b)=>a+b,0)/n;
+      const sl=xs.reduce((a,j)=>a+(j-mx)*(se.v[j]-my),0)/xs.reduce((a,j)=>a+(j-mx)**2,0);
+      s+=`<line x1="${x(0)}" y1="${y(my-sl*mx)}" x2="${x(n-1)}" y2="${y(my+sl*mx)}" stroke="${se.c}" stroke-dasharray="5 4" opacity=".7"/>`; se.slope=sl; }
+    s+=`<rect x="${L}" y="${4+k*16}" width="12" height="4" fill="${se.c}"/><text x="${L+16}" y="${10+k*16}" font-size="11">${esc(se.n)}${se.slope!==undefined?` (ความชัน ${se.slope>=0?"+":""}${fmt2(se.slope)}/เดือน)`:""}</text>`; });
+  document.getElementById(el).innerHTML=s+"</svg>";
+}
+function heat(el, rows, cols, M, {fmt=fmt0, mark=null}={}){
+  const flat=M.flat().filter(isFinite); if(!flat.length) return empty(el);
+  const W=640, L=110, T=24, cw=(W-L-6)/cols.length, ch=30, H=T+rows.length*ch+6;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  cols.forEach((c,j)=> s+=`<text x="${L+j*cw+cw/2}" y="16" text-anchor="middle" font-size="11.5">${esc(c)}</text>`);
+  rows.forEach((r,i)=>{ const rv=M[i].filter(isFinite), rmin=Math.min(...rv), rmax=Math.max(...rv);
+    s+=`<text x="${L-6}" y="${T+i*ch+19}" text-anchor="end" font-size="11.5">${esc(r)}</text>`;
+    cols.forEach((c,j)=>{ const v=M[i][j], t=isFinite(v)&&rmax>rmin?(v-rmin)/(rmax-rmin):.5;
+      const fill = `hsl(${Math.round(10+t*120)},55%,${css("--bg").startsWith("#14")?32:72}%)`;
+      const mk = mark&&mark(i,j);
+      s+=`<rect x="${L+j*cw+1}" y="${T+i*ch+1}" width="${cw-2}" height="${ch-2}" rx="3" fill="${fill}" ${mk?`stroke="${css("--ink")}" stroke-width="2.5"`:""} data-tip="${esc(r)} · ${esc(c)}: ${fmt(v)}"/>
+        <text x="${L+j*cw+cw/2}" y="${T+i*ch+19}" text-anchor="middle" font-size="11" ${mk?'font-weight="700"':""}>${fmt(v)}</text>`; }); });
+  document.getElementById(el).innerHTML=s+"</svg>";
+}
+// ---------- tables ----------
+const TBL = {};
+function table(el, cols, rows){
+  TBL[el] = {cols, rows, sort: TBL[el]?.sort ?? null, dir: TBL[el]?.dir ?? -1};
+  drawTable(el);
+}
+function drawTable(el){
+  const t=TBL[el]; let rows=[...t.rows];
+  if (!rows.length){ document.getElementById(el).innerHTML='<div class="state">ไม่มีข้อมูลตามตัวกรองนี้</div>'; return; }
+  if (t.sort!==null){ const k=t.cols[t.sort].k; rows.sort((a,b)=>{ const x=a[k], y=b[k]; return (typeof x==="number"&&typeof y==="number"? x-y : String(x).localeCompare(String(y),"th"))*t.dir; }); }
+  let h=`<table><thead><tr>${t.cols.map((c,j)=>`<th class="${c.t?"t":""}" onclick="sortT('${el}',${j})">${c.h}${t.sort===j?(t.dir>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>`;
+  for (const r of rows) h+=`<tr>${t.cols.map(c=>`<td class="${c.t?"t":""}">${c.f?c.f(r[c.k],r):esc(r[c.k])}</td>`).join("")}</tr>`;
+  document.getElementById(el).innerHTML=h+"</tbody></table>";
+}
+function sortT(el,j){ const t=TBL[el]; t.dir = t.sort===j? -t.dir : -1; t.sort=j; drawTable(el); }
+function csvDownload(name, header, rows){
+  const q=v=>{ v=v==null?"":String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+  const txt="﻿"+[header.map(q).join(","), ...rows.map(r=>r.map(q).join(","))].join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function exportTable(el,name){ const t=TBL[el]; if(!t) return; csvDownload(name, t.cols.map(c=>c.h), t.rows.map(r=>t.cols.map(c=>typeof r[c.k]==="number"? +r[c.k].toFixed(4): r[c.k]))); }
+
+// ---------- pages ----------
+function filterNote(){ const parts=[]; if(F.br!==null) parts.push(F.br<0?"ไม่ระบุสาขา":D.branches[F.br].name); if(F.loc) parts.push(F.loc); if(F.cat) parts.push(F.cat); if(F.ch!==null) parts.push(D.channels[F.ch]);
+  return `<span class="pill">ตัวกรอง: ${parts.length?parts.join(" · "):"ทั้งหมด"} · ${dateStr(F.a)} ถึง ${dateStr(F.b)} (${F.days} วัน)</span>`; }
+function renderOverview(){
+  const o=one(), drinks=IDX.reduce((a,i)=>a+(D.fin[i]&&D.products[D.p[i]].unit==="แก้ว"?D.q[i]:0),0);
+  const k=[["ยอดขายสุทธิ", fmt0(o.net)+" ฿", `เฉลี่ย ${fmt0(o.net/F.days)} บาท/วัน`],
+           ["กำไรขั้นต้น", fmt0(o.gp)+" ฿", `เฉลี่ย ${fmt0(o.gp/F.days)} บาท/วัน`],
+           ["อัตรากำไรขั้นต้น", pct1(o.gm), `ต้นทุนสินค้า ${fmt0(o.cogs)} ฿`],
+           ["จำนวนหน่วยที่ขาย", fmt0(o.units)+" หน่วย", `เครื่องดื่ม ${fmt0(drinks)} แก้ว · เบเกอรี ${fmt0(o.units-drinks)} ชิ้น`],
+           ["รายการขาย", fmt0(o.lines), "1 รายการ = 1 เมนู (ไม่ใช่จำนวนลูกค้า)"],
+           ["รอเกิน 10 นาที", pct1(o.w10p), `เวลารอเฉลี่ย ${fmt2(o.wMean)} นาที`],
+           ["ความพึงพอใจเฉลี่ย", fmt2(o.sMean)+" / 5", `จาก ${fmt0(o.sN)} รายการที่ประเมิน`]];
+  kpis.innerHTML = k.map(([l,v,s])=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+  // monthly trend
+  const mm=agg(i=>month[i]); const months=[...mm.keys()].sort();
+  const dim=m=>{ let c=0; for(let d=F.a; d<=F.b; d++) if(dateStr(d).startsWith(m)) c++; return c; };
+  line("ovTrend", months.map(m=>m.slice(2)), [{n:"ยอดขายสุทธิ/วัน", c:css("--c1"), v:months.map(m=>mm.get(m).net/dim(m))}]);
+  const bb=[...agg(bName)].map(([l,o])=>({l, v:o.net})).sort((a,b)=>b.v-a.v);
+  hbar("ovBranch", bb, {unit:"บาท"});
+  const A=CACHE;
+  qlinks.innerHTML = [
+   ["#q1","1 ผลประกอบการ", A.q1], ["#q2","2 วางแผนสินค้า", A.q2], ["#q3","3 วันหยุดประจำสัปดาห์", A.q3],
+   ["#q4","4 โปรโมชั่น", A.q4], ["#q5","5 คุณภาพบริการ", A.q5]].map(([h,t,s])=>`<a href="${h}"><b>${t} →</b>${s||""}</a>`).join("");
+}
+const CACHE={};
+function renderQ1(){
+  const m=agg(bName), rows=[...m].map(([l,o])=>({l, loc:D.branches.find(b=>b.name.endsWith(l)).loc, lines:o.lines, units:o.units, net:o.net, cogs:o.cogs, gp:o.gp, gm:o.gm, npd:o.net/F.days, share:0})).sort((a,b)=>b.net-a.net);
+  const tot=rows.reduce((a,r)=>a+r.net,0); rows.forEach(r=>r.share=r.net/tot*100);
+  vbar("q1chart", rows.map(r=>r.l), [{n:"ยอดขายสุทธิ",c:css("--c1"),v:rows.map(r=>r.net/1e3)},{n:"ต้นทุนสินค้า",c:css("--grey"),v:rows.map(r=>r.cogs/1e3)},{n:"กำไรขั้นต้น",c:css("--c2"),v:rows.map(r=>r.gp/1e3)}], {fmt:fmt0});
+  const o=one(); const gmr=[...rows].sort((a,b)=>b.gm-a.gm);
+  hbar("q1gm", gmr.map(r=>({l:r.l, v:r.gm})), {fmt:fmt2, ref:o.gm, unit:"%"});
+  table("q1tbl", [{h:"สาขา",k:"l",t:1},{h:"ทำเล",k:"loc",t:1},{h:"รายการขาย",k:"lines",f:fmt0},{h:"หน่วย",k:"units",f:fmt0},{h:"ยอดขายสุทธิ (บาท)",k:"net",f:fmt0},{h:"ต้นทุน (บาท)",k:"cogs",f:fmt0},{h:"กำไรขั้นต้น (บาท)",k:"gp",f:fmt0},{h:"อัตรากำไร %",k:"gm",f:fmt2},{h:"ยอดขาย/วัน",k:"npd",f:fmt0},{h:"สัดส่วนยอดขาย %",k:"share",f:fmt1}], rows);
+  if(!rows.length){ q1ins.innerHTML="ไม่มีข้อมูลตามตัวกรอง"; CACHE.q1=""; return; }
+  const top=rows[0], low=rows[rows.length-1], bestGM=gmr[0], worstGM=gmr[gmr.length-1];
+  q1ins.innerHTML = `${filterNote()}<br><b>What:</b> ยอดขายสุทธิรวม ${fmt0(o.net)} บาท กำไรขั้นต้น ${fmt0(o.gp)} บาท (อัตรากำไร ${pct1(o.gm)}). สาขา<b>${top.l}</b> ยอดขายสูงสุด ${fmt0(top.net)} บาท (${fmt1(top.share)}%) ส่วนสาขา${low.l} ต่ำสุด ${fmt0(low.net)} บาท.
+   <br><b>So What:</b> อัตรากำไรสูงสุดคือ${bestGM.l} ${pct1(bestGM.gm)} ต่ำสุดคือ${worstGM.l} ${pct1(worstGM.gm)} — สาขาใกล้สถานศึกษาใช้ส่วนลดนักเรียนมาก และขายมัทฉะ (กำไร/ราคา ~46%) มาก ทำให้อัตรากำไรต่ำกว่า.
+   <br><b>Now What:</b> รักษายอดของสาขาหลัก และให้สาขาที่อัตรากำไรต่ำทบทวนสัดส่วนส่วนลด/ชุดเมนู; สาขายอดต่ำ (${low.l}) เน้นเพิ่มจำนวนรายการขายในวันที่ขายดีของสาขา. <span class="muted">ข้อจำกัด: กำไรขั้นต้นไม่รวมค่าเช่า/ค่าแรง จึงไม่ใช่กำไรสุทธิ; ${fmt0(D.unknownBranchRows)} รายการไม่ระบุสาขา ไม่อยู่ในตารางรายสาขา</span>`;
+  CACHE.q1 = `${top.l} ยอดขายสูงสุด ${fmt0(top.net)} ฿ · อัตรากำไรสูงสุด ${bestGM.l} ${pct1(bestGM.gm)}`;
+}
+let Q2ROWS=[];
+function renderQ2(){
+  const m=agg(i=>D.p[i]<0?null:D.p[i]);
+  Q2ROWS=[...m].filter(([,o])=>o.fin>0).map(([p,o])=>{const P=D.products[p]; return {id:P.id,name:P.name,cat:P.cat,type:P.type,unit:P.unit,price:P.price,cost:P.cost,units:o.units,net:o.net,gp:o.gp,gm:o.gm,gpu:o.gp/o.units};});
+  const pop=[...Q2ROWS].sort((a,b)=>b.units-a.units).slice(0,10), prof=[...Q2ROWS].sort((a,b)=>b.gp-a.gp).slice(0,10);
+  hbar("q2pop", pop.map(r=>({l:r.name, v:r.units, extra:r.unit})), {unit:"หน่วย"});
+  hbar("q2gp", prof.map(r=>({l:r.name, v:r.gp})), {color:css("--c2"), unit:"บาท"});
+  // matcha vs mocha
+  const sel = (i,ids)=> D.p[i]>=0 && ids.includes(D.products[D.p[i]].id);
+  const ma=agg(i=>sel(i,["P010","P011"])?month[i]:null), mo=agg(i=>sel(i,["P005"])?month[i]:null);
+  const months=[...new Set(IDX.map(i=>month[i]))].sort();
+  const dim=mn=>{ let c=0; for(let d=F.a; d<=F.b; d++) if(dateStr(d).startsWith(mn)) c++; return c; };
+  const sMa={n:"มัทฉะลาเต้ (P010+P011)",c:css("--c1"),v:months.map(mn=>(ma.get(mn)?.units||0)/dim(mn))}, sMo={n:"มอคค่าเย็น (P005)",c:css("--c3"),v:months.map(mn=>(mo.get(mn)?.units||0)/dim(mn))};
+  line("q2mm", months.map(x=>x.slice(2)), [sMa,sMo], {fmt:fmt1, trend:true});
+  renderQ2Table();
+  if(!Q2ROWS.length){ q2ins.innerHTML="ไม่มีข้อมูลตามตัวกรอง"; CACHE.q2=""; return; }
+  // ครึ่งหลัง vs ครึ่งแรก: (Σหน่วย ÷ Σวัน) ของแต่ละครึ่ง — สูตรเดียวกับ 02_analysis.py
+  const h=Math.floor(months.length/2), rate=(m,b,e)=>{ let u=0,dd=0; for(const mn of months.slice(b,e)){ u+=m.get(mn)?.units||0; dd+=dim(mn);} return u/dd; };
+  const gMa = h? rate(ma,h,months.length)/rate(ma,0,h)*100-100 : NaN, gMo = h? rate(mo,h,months.length)/rate(mo,0,h)*100-100 : NaN;
+  const mat=Q2ROWS.find(r=>r.id==="P010");
+  q2ins.innerHTML = `${filterNote()}<br><b>What:</b> เมนูยอดนิยมอันดับ 1 คือ <b>${pop[0].name}</b> ${fmt0(pop[0].units)} ${pop[0].unit}; เมนูสร้างกำไรขั้นต้นสูงสุดคือ <b>${prof[0].name}</b> ${fmt0(prof[0].gp)} บาท. มัทฉะลาเต้มีแนวโน้มเพิ่ม (ความชัน ${fmt2(sMa.slope)} แก้ว/วัน ต่อเดือน; ครึ่งหลังเทียบครึ่งแรก ${gMa>=0?"+":""}${fmt1(gMa)}%) ขณะที่มอคค่าเย็นทรงตัว (${fmt2(sMo.slope)}; ${gMo>=0?"+":""}${fmt1(gMo)}%).
+  <br><b>So What:</b> ${mat?`มัทฉะลาเต้เย็นขายดีแต่อัตรากำไรต่ำ (${pct1(mat.gm)}) เพราะต้นทุน 48 บาทจากราคา 95 บาท`:"มัทฉะเติบโตแต่อัตรากำไรต่ำ"}; เอสเปรสโซเย็นให้กำไรต่อแก้วสูงและขายดี จึงเป็นเมนูดาว.
+  <br><b>Now What:</b> สำรองวัตถุดิบมัทฉะเพิ่มตามแนวโน้ม และเจรจาต้นทุนผงมัทฉะ/ปรับสูตรเพื่อยกอัตรากำไร; ดันเอสเปรสโซเย็น–ลาเต้เย็นเป็นเมนูแนะนำ; มอคค่าคงเมนูแต่ไม่ต้องเพิ่มสต็อก; ทบทวนเบเกอรีและเมนูร้อนที่ขายน้อย. <span class="muted">ข้อจำกัด: ข้อมูลเพียง 12 เดือน แยกฤดูกาลออกจากแนวโน้มระยะยาวไม่ได้</span>`;
+  CACHE.q2 = `ยอดนิยม: ${pop[0].name} · กำไรสูงสุด: ${prof[0].name} · มัทฉะ ${gMa>=0?"+":""}${fmt0(gMa)}% vs มอคค่า ${gMo>=0?"+":""}${fmt0(gMo)}%`;
+}
+function renderQ2Table(){
+  const q=(q2search.value||"").trim(); const rows=Q2ROWS.filter(r=>!q||(r.name+r.id+r.cat).includes(q));
+  table("q2tbl", [{h:"รหัส",k:"id",t:1},{h:"เมนู",k:"name",t:1},{h:"ประเภท",k:"cat",t:1},{h:"ราคา",k:"price",f:fmt0},{h:"ต้นทุน",k:"cost",f:fmt0},{h:"หน่วยที่ขาย",k:"units",f:fmt0},{h:"ยอดขายสุทธิ",k:"net",f:fmt0},{h:"กำไรขั้นต้น",k:"gp",f:fmt0},{h:"อัตรากำไร %",k:"gm",f:fmt1},{h:"กำไร/หน่วย",k:"gpu",f:fmt2}], rows);
+}
+function renderQ3(){
+  const m=agg(i=>D.b[i]<0?null:dow(i)); const all=DOW.map((_,k)=>F.dowDays[k]? (m.get(k)?.gp||0)/F.dowDays[k] : NaN);
+  const minK = all.reduce((b,v,k)=>isFinite(v)&&(b<0||v<all[b])?k:b,-1);
+  vbar("q3all", DOW, [{n:"กำไรขั้นต้น/วัน",c:css("--c1"),v:all}], {hl:j=>j===minK});
+  const bm=agg(i=>D.b[i]<0?null:D.b[i]+"|"+dow(i)); const brs=[...new Set(IDX.filter(i=>D.b[i]>=0).map(i=>D.b[i]))].sort();
+  const M=brs.map(b=>DOW.map((_,k)=>F.dowDays[k]?(bm.get(b+"|"+k)?.gp||0)/F.dowDays[k]:NaN));
+  const mins=M.map(r=>r.reduce((b,v,k)=>isFinite(v)&&(b<0||v<r[b])?k:b,-1));
+  heat("q3heat", brs.map(b=>D.branches[b].name.replace("สาขา","")), DOW, M, {mark:(i,j)=>mins[i]===j});
+  const rows=brs.map((b,i)=>{ const r=M[i], srt=[...r].map((v,k)=>[v,k]).filter(x=>isFinite(x[0])).sort((a,b)=>a[0]-b[0]);
+    const wk=r.reduce((a,v)=>a+(isFinite(v)?v:0),0);
+    return {br:D.branches[b].name, loc:D.branches[b].loc, day:DOW[srt[0][1]], gp:srt[0][0], second:DOW[srt[1]?.[1]]??"–", gap: srt[1]? (srt[1][0]/srt[0][0]-1)*100:NaN, same: minK>=0? r[minK]:NaN, loss:srt[0][0]/wk*100}; });
+  table("q3tbl", [{h:"สาขา",k:"br",t:1},{h:"ทำเล",k:"loc",t:1},{h:"วันหยุดที่เสนอ",k:"day",t:1},{h:"กำไร/วัน ของวันนั้น",k:"gp",f:fmt0},{h:"วันต่ำรองลงมา",k:"second",t:1},{h:"ห่างจากวันรอง %",k:"gap",f:fmt1},{h:`กำไร/วัน ถ้าหยุด${minK>=0?DOW[minK]:""}พร้อมกัน`,k:"same",f:fmt0},{h:"% ของกำไรต่อสัปดาห์ที่เสีย",k:"loss",f:fmt1}], rows);
+  if(minK<0){ q3ins.innerHTML="ไม่มีข้อมูลตามตัวกรอง"; CACHE.q3=""; return; }
+  const sameLoss=rows.reduce((a,r)=>a+r.same,0), sepLoss=rows.reduce((a,r)=>a+r.gp,0);
+  const avg=all.filter(isFinite).reduce((a,b)=>a+b,0)/all.filter(isFinite).length;
+  q3ins.innerHTML = `${filterNote()}<br><b>What:</b> หากหยุดพร้อมกันทุกสาขา วันที่เหมาะสมคือ <b>วัน${DOW[minK]}</b> (กำไรขั้นต้นเฉลี่ย ${fmt0(all[minK])} บาท/วัน ต่ำกว่าค่าเฉลี่ย ${fmt1((1-all[minK]/avg)*100)}%). หากเลือกแยกสาขา: ${rows.map(r=>`${r.br.replace("สาขา","")}=<b>${r.day}</b>`).join(", ")}.
+  <br><b>So What:</b> ทำเลมีรูปแบบต่างกันชัด — แหล่งท่องเที่ยวขายดีเสาร์–อาทิตย์ ส่วนใกล้สถานศึกษาขายตกเสาร์–อาทิตย์; การหยุดแยกสาขาเสียกำไรรวม ${fmt0(sepLoss)} บาท/สัปดาห์ เทียบหยุดพร้อมกัน ${fmt0(sameLoss)} บาท/สัปดาห์ (ประหยัด ~${fmt0((sameLoss-sepLoss)*52)} บาท/ปี).
+  <br><b>Now What:</b> แนะนำ <b>หยุดแยกตามสาขา</b>; หากต้องการวันเดียวเพื่อการบริหารง่าย ให้ใช้วัน${DOW[minK]}. สาขาที่ส่วนต่างกับวันรอง <5% (ดูคอลัมน์ "ห่างจากวันรอง") สามารถเลือกวันที่สะดวกต่อพนักงานได้. <span class="muted">ข้อจำกัด: สมมติว่าลูกค้าวันหยุดไม่ย้ายไปซื้อวันอื่น (ประมาณการขั้นสูงของการสูญเสีย)</span>`;
+  CACHE.q3 = `หยุดพร้อมกัน: วัน${DOW[minK]} · แยกสาขาเสียกำไรน้อยกว่า ~${fmt0((sameLoss-sepLoss)*52)} ฿/ปี`;
+}
+function renderQ4(){
+  const PR=D.promos.map(p=>p.name); const m=agg(i=>D.pr[i]);
+  const lab=["ปกติ 0%","นักเรียน 10%","วันพิเศษ 15%","ฤดูกาล 20%"], ord=PR.map((_,k)=>k);
+  const qpl=ord.map(k=>m.get(k)?.qpl), gm=ord.map(k=>m.get(k)?.gm);
+  vbar("q4qty", lab, [{n:"หน่วย/รายการ",c:css("--c1"),v:qpl}], {fmt:fmt2, labelsFmt:(v,j)=>`${fmt2(v)} | ${pct1(gm[j])}`, colors:[css("--grey"),css("--c1"),css("--c2"),css("--c3")]});
+  // lift by day type per location: per-day GP per branch
+  const dtype=d=>{ const dt=dateStr(d), dd=+dt.slice(8), mm=+dt.slice(5,7); const sp=[5,10,15,20,25,30].includes(dd), se=[12,1,4,5,11].includes(mm); return sp&&se?3:sp?1:se?2:0; };
+  const nDays=[0,0,0,0]; for(let d=F.a; d<=F.b; d++) nDays[dtype(d)]++;
+  const locs=[...new Set(D.branches.map(b=>b.loc))].filter(l=>!F.loc||l===F.loc);
+  const lm=agg(i=>D.b[i]<0?null:D.branches[D.b[i]].loc+"|"+dtype(D.d[i]));
+  const nb=l=>{ const set=new Set(IDX.filter(i=>D.b[i]>=0&&D.branches[D.b[i]].loc===l).map(i=>D.b[i])); return set.size||1; };
+  const ser=[1,2,3].map((t,k)=>({n:["วันพิเศษ (นอกฤดูกาล)","เดือนฤดูกาล (วันปกติ)","วันพิเศษในเดือนฤดูกาล"][k], c:[css("--c2"),css("--c3"),css("--c1")][k],
+    v:locs.map(l=>{ const base=(lm.get(l+"|0")?.gp||0)/(nDays[0]||NaN), x=(lm.get(l+"|"+t)?.gp||0)/(nDays[t]||NaN); return (x/base-1)*100; })}));
+  vbar("q4lift", locs, ser, {fmt:v=>(v>=0?"+":"")+fmt0(v)+"%", ymin:-30});
+  const rows=[]; const lp=agg(i=>D.b[i]<0?null:D.branches[D.b[i]].loc+"|"+D.pr[i]); const lt=agg(i=>D.b[i]<0?null:D.branches[D.b[i]].loc);
+  for (const [k,o] of lp){ const [l,p]=k.split("|"); rows.push({loc:l, promo:PR[+p], lines:o.lines, share:o.lines/lt.get(l).lines*100, units:o.units, qpl:o.qpl, net:o.net, disc:o.gross-o.net, gp:o.gp, gm:o.gm, gpl:o.gp/o.fin}); }
+  rows.sort((a,b)=>a.loc.localeCompare(b.loc,"th")||a.promo.localeCompare(b.promo,"th"));
+  table("q4tbl", [{h:"ทำเล",k:"loc",t:1},{h:"โปรโมชั่น",k:"promo",t:1},{h:"รายการ",k:"lines",f:fmt0},{h:"สัดส่วน %",k:"share",f:fmt1},{h:"หน่วย",k:"units",f:fmt0},{h:"หน่วย/รายการ",k:"qpl",f:fmt2},{h:"ยอดขายสุทธิ",k:"net",f:fmt0},{h:"ส่วนลด (บาท)",k:"disc",f:fmt0},{h:"กำไรขั้นต้น",k:"gp",f:fmt0},{h:"อัตรากำไร %",k:"gm",f:fmt1},{h:"กำไร/รายการ",k:"gpl",f:fmt2}], rows);
+  const reg=m.get(0), sp=m.get(2)??m.get(PR.indexOf("โปรโมชั่นวันพิเศษ")); const disc=[...m.values()].reduce((a,o)=>a+o.gross-o.net,0);
+  if(!reg){ q4ins.innerHTML="ไม่มีข้อมูลตามตัวกรอง"; CACHE.q4=""; return; }
+  const li=(l,k)=>{ const j=locs.indexOf(l); return j<0?NaN:ser[k].v[j]; };
+  q4ins.innerHTML = `${filterNote()}<br><b>What:</b> ส่วนลดรวม ${fmt0(disc)} บาท. รายการที่ใช้โปรซื้อเฉลี่ย ${fmt2(Math.min(...qpl.slice(1).filter(isFinite)))}–${fmt2(Math.max(...qpl.slice(1).filter(isFinite)))} หน่วย/รายการ เทียบราคาปกติ ${fmt2(reg.qpl)} (เพิ่มเล็กน้อย) แต่อัตรากำไรลดจาก ${pct1(reg.gm)} เหลือ ${pct1(Math.min(...gm.filter(isFinite)))}.
+  <br><b>So What:</b> โปรวันพิเศษ (15%) เพิ่มปริมาณได้น้อยกว่าที่เสียไปกับส่วนลด → กำไร/วันลดลงทุกทำเล (ชุมชน ${fmt0(li("ย่านชุมชนเมือง",0))}%, ท่องเที่ยว ${fmt0(li("แหล่งท่องเที่ยว",0))}%, ใกล้สถานศึกษา ${fmt0(li("ใกล้สถานศึกษา",0))}%). เดือนฤดูกาลที่แหล่งท่องเที่ยวกำไร/วันสูงขึ้น ${fmt0(li("แหล่งท่องเที่ยว",1))}% แต่สาขาใกล้สถานศึกษาลดลง ${fmt0(li("ใกล้สถานศึกษา",1))}% (ตรงกับช่วงปิดภาคเรียน). ส่วนลดนักเรียนกระจุกที่ทำเลใกล้สถานศึกษา.
+  <br><b>Now What:</b> ① ยกเลิก/ลดโปรวันพิเศษ หรือเปลี่ยนเป็นของแถม/ซื้อครบรับส่วนลด ② คงโปรฤดูกาลเฉพาะแหล่งท่องเที่ยว ③ สาขาใกล้สถานศึกษาคงส่วนลดนักเรียน แต่ไม่ใช้โปรฤดูกาลช่วงปิดเทอม. <span class="muted">ข้อจำกัด: ไม่มีกลุ่มควบคุมจริงและเดือนฤดูกาลซ้อนกับปิดภาคเรียน/ท่องเที่ยว จึงเป็นความสัมพันธ์ ไม่ใช่เหตุและผล</span>`;
+  CACHE.q4 = `โปรวันพิเศษ: หน่วยเพิ่มแต่กำไร/วันลดทุกทำเล · โปรฤดูกาลเหมาะแหล่งท่องเที่ยว`;
+}
+function corr(x,y){ const n=x.length; if(n<3) return NaN; const mx=x.reduce((a,b)=>a+b)/n, my=y.reduce((a,b)=>a+b)/n; let sxy=0,sx=0,sy=0; for(let i=0;i<n;i++){ const a=x[i]-mx,b=y[i]-my; sxy+=a*b; sx+=a*a; sy+=b*b; } return sxy/Math.sqrt(sx*sy); }
+function rank(a){ const idx=a.map((v,i)=>[v,i]).sort((p,q)=>p[0]-q[0]), r=new Array(a.length); let i=0; while(i<idx.length){ let j=i; while(j+1<idx.length&&idx[j+1][0]===idx[i][0]) j++; const rk=(i+j)/2+1; for(let k=i;k<=j;k++) r[idx[k][1]]=rk; i=j+1; } return r; }
+function renderQ5(){
+  const o=one(); const mb=agg(bName); const br=[...mb].map(([l,v])=>({l, v:v.w10p})).sort((a,b)=>b.v-a.v);
+  hbar("q5br", br, {fmt:v=>fmt1(v)+"%", color:css("--c2"), ref:o.w10p});
+  const bins=[[0,5,"0–5"],[6,10,"6–10"],[11,15,"11–15"],[16,20,"16–20"],[21,30,"21–30"]];
+  const mw=agg(i=>{ const w=D.w[i]; if(w===null||D.s[i]===null) return null; return bins.findIndex(b=>w>=b[0]&&w<=b[1]); });
+  vbar("q5sat", bins.map(b=>b[2]+" นาที"), [{n:"คะแนนเฉลี่ย",c:css("--c1"),v:bins.map((_,k)=>mw.get(k)?.sMean)}], {fmt:fmt2, labelsFmt:(v,j)=>`${fmt2(v)} (${fmt0(mw.get(j)?.lowP)}%)`});
+  const mp=agg(i=>{ const h=D.h[i]; return h<11?0:h<14?1:h<17?2:3; });
+  vbar("q5per", PERIOD, [{n:"% รอ>10 นาที",c:css("--c2"),v:PERIOD.map((_,k)=>mp.get(k)?.w10p)}], {fmt:v=>fmt1(v)+"%"});
+  const mc=agg(i=>D.ch[i]); const mq=agg(i=>{const q=D.q[i]; return q<=0?null:q===1?"1 หน่วย":q===2?"2 หน่วย":q===3?"3 หน่วย":"4+ หน่วย";});
+  const items=[...D.channels.map((c,k)=>({l:"ช่องทาง: "+c, v:mc.get(k)?.w10p})), ...["1 หน่วย","2 หน่วย","3 หน่วย","4+ หน่วย"].map(k=>({l:"ซื้อ "+k, v:mq.get(k)?.w10p, c:css("--c4")}))].filter(d=>isFinite(d.v));
+  hbar("q5ch", items, {fmt:v=>fmt1(v)+"%", color:css("--c3")});
+  const xs=[], ys=[]; for(const i of IDX) if(D.w[i]!==null&&D.s[i]!==null){ xs.push(D.w[i]); ys.push(D.s[i]); }
+  const rp=corr(xs,ys), rs=corr(rank(xs),rank(ys));
+  let a=[0,0,0,0], b=[0,0,0,0]; for(let k=0;k<xs.length;k++){ const t=xs[k]>10?b:a; t[0]++; t[1]+=ys[k]; if(ys[k]<=2) t[2]++; }
+  if(!o.wN){ q5ins.innerHTML="ไม่มีข้อมูลตามตัวกรอง"; CACHE.q5=""; return; }
+  const strength = Math.abs(rs)>=.5?"ค่อนข้างสูง":Math.abs(rs)>=.3?"ปานกลาง":"ต่ำ";
+  q5ins.innerHTML = `${filterNote()}<br><b>What:</b> รายการที่รอเกิน 10 นาทีมี ${fmt0(o.w10)} รายการ (${pct1(o.w10p)} ของ ${fmt0(o.wN)} รายการที่มีเวลารอ). สาขาที่รอเกินมากที่สุดคือ <b>${br[0]?.l}</b> ${pct1(br[0]?.v)}. ระยะเวลารอสัมพันธ์เชิงลบระดับ${strength}กับความพึงพอใจ (Spearman ρ = ${fmt2(rs)}, Pearson r = ${fmt2(rp)}, n = ${fmt0(xs.length)}).
+  <br><b>So What:</b> คะแนนเฉลี่ยเมื่อรอ ≤10 นาที = ${fmt2(a[1]/a[0])} แต่เมื่อรอ >10 นาที = ${fmt2(b[1]/b[0])} และสัดส่วนให้คะแนน ≤2 เพิ่มจาก ${pct1(a[2]/a[0]*100)} เป็น ${pct1(b[2]/b[0]*100)}. ช่องทางหน้าร้านและรายการที่ซื้อหลายหน่วยรอนานกว่าอย่างชัดเจน ช่วงกลางวัน–บ่ายเป็นช่วงคอขวด.
+  <br><b>Now What:</b> ① เพิ่มพนักงาน/บาริสต้าช่วง 11:00–16:59 ที่สาขา${br[0]?.l} และ${br[1]?.l} ② ผลักดันการสั่งล่วงหน้า (QR/LINE) ซึ่งรอเกิน 10 นาทีน้อยกว่ามาก ③ ตั้ง KPI รอเกิน 10 นาที < 10% และแจ้งเวลารอให้ลูกค้าเมื่อสั่ง ≥3 หน่วย. <span class="muted">ข้อจำกัด: ความสัมพันธ์ ไม่ใช่เหตุและผล; ${fmt0(D.ratedMissing)} รายการไม่ได้ประเมินความพึงพอใจ (ไม่นับเป็น 0)</span>`;
+  CACHE.q5 = `รอเกิน 10 นาที ${pct1(o.w10p)} · ρ = ${fmt2(rs)} · คะแนน ${fmt2(a[1]/a[0])} → ${fmt2(b[1]/b[0])}`;
+}
+let DROWS=[];
+function renderData(){
+  const q=(dSearch.value||"").trim().toLowerCase();
+  DROWS = q? IDX.filter(i=>rowText(i).toLowerCase().includes(q)) : IDX;
+  const per=100, pages=Math.max(1,Math.ceil(DROWS.length/per)); dataPage=Math.min(dataPage,pages-1);
+  dCount.textContent=`${DROWS.length.toLocaleString()} รายการ`; dPg.textContent=`หน้า ${dataPage+1}/${pages}`;
+  const cols=["SaleID","วันที่","เวลา","สาขา","เมนู","จำนวน","โปรโมชั่น","ช่องทาง","ชำระ","รอ (นาที)","คะแนน","ยอดขายสุทธิ","กำไรขั้นต้น"];
+  let h=`<table><thead><tr>${cols.map((c,j)=>`<th class="${j<5||j==6||j==7||j==8?"t":""}">${c}</th>`).join("")}</tr></thead><tbody>`;
+  for (const i of DROWS.slice(dataPage*per,(dataPage+1)*per)){ const r=rowArr(i); h+=`<tr>${r.map((v,j)=>`<td class="${j<5||j==6||j==7||j==8?"t":""}">${esc(typeof v==="number"?fmt2(v):v)}</td>`).join("")}</tr>`; }
+  dTbl.innerHTML = DROWS.length? h+"</tbody></table>" : '<div class="state">ไม่พบรายการ — ลองเปลี่ยนคำค้นหรือรีเซ็ตตัวกรอง</div>';
+}
+function rowArr(i){ const P=D.p[i]>=0?D.products[D.p[i]]:null;
+  return ["S"+String(D.id[i]).padStart(5,"0"), dateStr(D.d[i]), String(D.h[i]).padStart(2,"0")+":"+String(D.mi[i]).padStart(2,"0"), D.b[i]<0?"ไม่ระบุ":D.branches[D.b[i]].name, P?P.name:"(รหัสไม่ถูกต้อง)", D.q[i], D.promos[D.pr[i]].name, D.channels[D.ch[i]], D.pays[D.pay[i]], D.w[i]??"", D.s[i]??"", isFinite(net[i])?net[i]:"", isFinite(gp[i])?gp[i]:""]; }
+function rowText(i){ return rowArr(i).join(" "); }
+function exportFiltered(){ csvDownload("phunuea_sales_filtered.csv", ["SaleID","SaleDate","SaleTime","Branch","Product","Quantity","Promotion","SalesChannel","PaymentMethod","WaitingTime","SatisfactionScore","NetSales","GrossProfit"], DROWS.map(rowArr)); }
+function renderQuality(){
+  table("qLog", [{h:"ขั้น",k:"step",t:1},{h:"ปัญหา",k:"issue",t:1},{h:"จำนวนแถว",k:"rows_affected",f:fmt0},{h:"วิธีจัดการ",k:"action",t:1},{h:"เหตุผล",k:"reason",t:1}], D.log);
+  table("qRec", [{h:"ตัวชี้วัด",k:"metric",t:1},{h:"ก่อน (raw)",k:"raw_before",f:fmt2},{h:"หลัง (cleaned)",k:"cleaned_after",f:fmt2},{h:"ผลต่าง",k:"diff",f:fmt2},{h:"คำอธิบาย",k:"explain",t:1}], D.recon);
+}
+function updatePerf(){
+  const el=document.getElementById("perf"); if(!el) return;
+  const f=perfLog.filter(p=>p.event!=="initial"), ms=f.map(p=>p.ms).sort((a,b)=>a-b);
+  const init=perfLog.find(p=>p.event==="initial");
+  el.innerHTML = `<p>สภาพแวดล้อม: <code>${esc(navigator.userAgent)}</code> · CPU threads: ${navigator.hardwareConcurrency||"?"} · จำนวนแถว ${N.toLocaleString()}</p>
+  <p><b>โหลดครั้งแรก (parse ข้อมูล + คำนวณ + วาดทุกหน้า):</b> ${init?fmt1(init.ms):"–"} ms · <b>เปิดไฟล์จนพร้อมใช้ (DOMContentLoaded):</b> ${(()=>{const n=performance.getEntriesByType("navigation")[0]; return n&&n.domContentLoadedEventEnd? fmt1(n.domContentLoadedEventEnd):"–";})()} ms &nbsp;·&nbsp; <b>เปลี่ยนตัวกรอง</b> n=${ms.length}: median ${ms.length?fmt1(ms[Math.floor(ms.length/2)]):"–"} ms, max ${ms.length?fmt1(ms[ms.length-1]):"–"} ms</p>
+  <p class="muted">วิธีทดสอบ: ใช้ performance.now() ครอบฟังก์ชันกรอง+คำนวณ+วาดกราฟ ทุกครั้งที่เปลี่ยนตัวกรอง; ปุ่ม ▶ จะสุ่มเปลี่ยนสาขา/ช่วงวันที่ 20 ครั้งอัตโนมัติ. แนวทางเร็ว: ข้อมูลแบบ columnar ฝังในไฟล์เดียว (ไม่ต้องเรียกเครือข่าย), คำนวณการเงินล่วงหน้าครั้งเดียว, กรองด้วยลูปเดียว, ใช้ SVG ไม่พึ่งไลบรารีภายนอก</p>`;
+  foot.innerHTML = `แหล่งข้อมูล: Sales_cleaned.csv / Branches.csv / Products.csv · เวอร์ชัน ${esc(D.version)} · สร้างเมื่อ ${esc(D.built)} · โหลดครั้งแรก ${init?fmt0(init.ms):"–"} ms · เปลี่ยนตัวกรองล่าสุด ${f.length?fmt1(f[f.length-1].ms):"–"} ms`;
+}
+function runBench(){ const sv=[fBranch.value,fFrom.value,fTo.value];
+  for(let k=0;k<20;k++){ fBranch.value = k%7===6? "" : String(k%6); const a=Math.floor(Math.random()*300); fFrom.value=dateStr(a); fTo.value=dateStr(Math.min(364,a+30+Math.floor(Math.random()*200))); applyFilters("bench"); }
+  fBranch.value=sv[0]; fFrom.value=sv[1]; fTo.value=sv[2]; applyFilters("bench-restore"); }
+function exportPerf(){ csvDownload("dashboard_performance_log.csv", ["timestamp","event","rows","ms"], perfLog.map(p=>[p.ts,p.event,p.rows,p.ms])); }
+function render(){ renderQ1(); renderQ2(); renderQ3(); renderQ4(); renderQ5(); renderOverview(); renderData(); }
+// ---------- routing ----------
+function route(){ const p=(location.hash||"#overview").slice(1); const ok=document.getElementById("p-"+p)?p:"overview";
+  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active", s.id==="p-"+ok));
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active", a.dataset.p===ok));
+  const lk=document.querySelector('#nav a[data-p="'+ok+'"]'); const nm=lk?lk.textContent.replace(/^[^\wก-๙]+/,"").trim():ok;
+  document.getElementById("crumb").innerHTML = ok==="overview" ? "🏠 หน้าหลัก › <b>ภาพรวม</b>" : '<a href="#overview">🏠 หน้าหลัก</a> › <b>'+nm+'</b>';
+  document.title = nm+" · Dashboard ร้านกาแฟภูเหนือ"; window.scrollTo(0,0); }
+function toggleTheme(){ const r=document.documentElement; const dark = r.dataset.theme? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme = dark?"light":"dark"; try{localStorage.setItem("pn-theme",r.dataset.theme);}catch(e){} render(); }
+window.addEventListener("hashchange", route);
+try{
+  try{ const t=localStorage.getItem("pn-theme"); if(t) document.documentElement.dataset.theme=t; }catch(e){}
+  initFilters(); route(); renderQuality();
+  F=readFilters(); applyFilters("initial-filter"); perfLog.pop();
+  perfLog.push({ts:new Date().toISOString(), event:"initial", rows:N, ms:+(performance.now()-T0).toFixed(1)}); updatePerf();
+}catch(e){ showErr("โหลดแดชบอร์ดไม่สำเร็จ: "+e.message+" — ลองเปิดไฟล์ใหม่ด้วย Chrome/Edge เวอร์ชันล่าสุด"); console.error(e); }
+document.getElementById("loading").style.display="none";
+</script>
+</body>
+</html>

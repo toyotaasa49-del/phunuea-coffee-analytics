@@ -1,0 +1,5 @@
+﻿stage,table,rows,cols,pk,pk_dup,full_row_dup,dup_rate_pct,fk_BranchID_match_pct,fk_BranchID_unmatched,fk_ProductID_match_pct,fk_ProductID_unmatched
+before,Branches,6,6,BranchID,0,0,0.0,,,,
+before,Products,25,7,ProductID,0,0,0.0,,,,
+before,Sales,18036,12,SaleID,36,36,0.2,99.933,12.0,99.9,18.0
+after,Sales(cleaned),18000,39,SaleID,0,0,0.0,99.933,12.0,99.9,18.0

@@ -1,0 +1,6 @@
+﻿,BranchID,ProductID(invalid),PaymentMethod,WaitingTime,SatisfactionScore
+BranchID,12,0,0,0,0
+ProductID(invalid),0,18,0,0,0
+PaymentMethod,0,0,54,0,0
+WaitingTime,0,0,0,90,0
+SatisfactionScore,0,0,0,0,720

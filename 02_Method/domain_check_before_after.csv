@@ -1,0 +1,19 @@
+﻿stage,field,rule,violations,violation_pct,after_handling
+before,SaleDate,yyyy-mm-dd ในช่วง 2025-12-01..2026-11-30,60,0.333,
+before,BranchID,B001–B006,12,0.067,
+before,ProductID,P001–P025,18,0.1,
+before,Quantity,จำนวนเต็ม 1–15,42,0.233,
+before,DiscountRate,0.00/0.10/0.15/0.20 ตรงกับ Promotion,66,0.366,
+before,SalesChannel,หน้าร้าน / สั่งล่วงหน้า,60,0.333,
+before,PaymentMethod,QR Code / เงินสด / บัตรเครดิต/เดบิต (+ไม่ระบุหลังทำ),54,0.299,
+before,WaitingTime,จำนวนเต็ม 0–30 นาที หรือว่าง,12,0.067,
+before,SatisfactionScore,1–5 หรือว่าง (=ไม่ได้ประเมิน),12,0.067,
+after,SaleDate,yyyy-mm-dd ในช่วง 2025-12-01..2026-11-30,0,0.0,ผ่าน
+after,BranchID,B001–B006,12,0.067,คงแถวไว้ + is_valid_branch=False → ไม่ใช้ในตัวชี้วัดรายสาขา (0% ในชุดรายสาขา)
+after,ProductID,P001–P025,18,0.1,คงแถวไว้ + is_valid_fin=False → ไม่ใช้ในตัวชี้วัดการเงิน (0% ในชุดการเงิน)
+after,Quantity,จำนวนเต็ม 1–15,12,0.067,คงแถวไว้ + is_valid_qty=False → ไม่ใช้ในตัวชี้วัดการเงิน (0% ในชุดการเงิน)
+after,DiscountRate,0.00/0.10/0.15/0.20 ตรงกับ Promotion,0,0.0,ผ่าน
+after,SalesChannel,หน้าร้าน / สั่งล่วงหน้า,0,0.0,ผ่าน
+after,PaymentMethod,QR Code / เงินสด / บัตรเครดิต/เดบิต (+ไม่ระบุหลังทำ),0,0.0,ผ่าน
+after,WaitingTime,จำนวนเต็ม 0–30 นาที หรือว่าง,0,0.0,ผ่าน
+after,SatisfactionScore,1–5 หรือว่าง (=ไม่ได้ประเมิน),0,0.0,ผ่าน

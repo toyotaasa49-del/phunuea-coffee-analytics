@@ -1,0 +1,34 @@
+﻿field,value,count,pct
+LocationType,ใกล้สถานศึกษา,6115,33.97
+LocationType,ย่านชุมชนเมือง,5937,32.98
+LocationType,แหล่งท่องเที่ยว,5936,32.98
+LocationType,ไม่ระบุ,12,0.07
+BranchName,สาขาเชียงใหม่,3959,21.99
+BranchName,สาขาเชียงราย,3417,18.98
+BranchName,สาขาแพร่,3059,16.99
+BranchName,สาขากำแพงเพชร,2878,15.99
+BranchName,สาขาน่าน,2519,13.99
+BranchName,สาขาลำปาง,2156,11.98
+BranchName,ไม่ระบุสาขา,12,0.07
+Category,กาแฟ,10696,59.42
+Category,ชาและมัทฉะ,3304,18.36
+Category,โกโก้และนม,1531,8.51
+Category,เบเกอรี,1481,8.23
+Category,เครื่องดื่มอื่น ๆ,970,5.39
+ProductType,เย็น,14460,80.33
+ProductType,ร้อน,2041,11.34
+ProductType,เบเกอรี,1481,8.23
+Promotion,ราคาปกติ,11625,64.58
+Promotion,ส่วนลดนักเรียนและนักศึกษา,2787,15.48
+Promotion,โปรโมชั่นวันพิเศษ,1907,10.59
+Promotion,โปรโมชั่นตามฤดูกาล,1681,9.34
+SalesChannel,หน้าร้าน,14336,79.64
+SalesChannel,สั่งล่วงหน้า,3664,20.36
+PaymentMethod,QR Code,12565,69.81
+PaymentMethod,เงินสด,4476,24.87
+PaymentMethod,บัตรเครดิต/เดบิต,905,5.03
+PaymentMethod,ไม่ระบุ,54,0.3
+TimePeriod,บ่าย,5956,33.09
+TimePeriod,เช้า,5580,31.0
+TimePeriod,กลางวัน,5166,28.7
+TimePeriod,เย็น,1298,7.21

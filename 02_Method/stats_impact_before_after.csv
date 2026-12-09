@@ -1,0 +1,7 @@
+﻿variable,stage,n,missing,mean,median,sd,min,max
+Quantity,before,18036,0,1.66,1.0,0.989,-1.0,15.0
+Quantity,after,17988,0,1.661,1.0,0.988,1.0,15.0
+WaitingTime,before,17946,90,7.787,7.0,18.584,-5.0,999.0
+WaitingTime,after,17898,102,7.458,7.0,4.087,0.0,30.0
+SatisfactionScore,before,17316,720,4.089,4.0,0.866,0.0,6.0
+SatisfactionScore,after,17268,732,4.09,4.0,0.862,1.0,5.0
