@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 ภารกิจที่ 4 : สร้างแดชบอร์ด HTML ไฟล์เดียว (ฝังข้อมูล ไม่ต้องใช้อินเทอร์เน็ต)
-รัน: python src/03_build_dashboard.py   -> 03_Dashboard/PhuNuea_Dashboard.html
+รัน: python src/03_build_dashboard.py   -> 04_Dashboard/PhuNuea_Dashboard.html
 เปิด: ดับเบิลคลิกไฟล์ HTML (Chrome / Edge)
 """
 import json, datetime as dt
@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "03_Dashboard"; OUT.mkdir(exist_ok=True)
+OUT = ROOT / "04_Dashboard"; OUT.mkdir(exist_ok=True)
 s = pd.read_csv(ROOT / "01_Data" / "Sales_cleaned.csv", encoding="utf-8-sig")
 br = pd.read_csv(ROOT / "01_Data" / "Branches_cleaned.csv", encoding="utf-8-sig")
 pr = pd.read_csv(ROOT / "01_Data" / "Products_cleaned.csv", encoding="utf-8-sig")

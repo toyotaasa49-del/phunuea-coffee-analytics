@@ -31,7 +31,7 @@ after,Sales(cleaned),YearMonth,str,18000,0,0.0,12,2025-12
 after,Sales(cleaned),MonthName,str,18000,0,0.0,12,ธ.ค.
 after,Sales(cleaned),DayOfWeekNo,int32,18000,0,0.0,7,1
 after,Sales(cleaned),DayOfWeek,str,18000,0,0.0,7,จันทร์
-after,Sales(cleaned),SaleHour,float64,18000,36,0.2,11,16.0
+after,Sales(cleaned),SaleHour,int32,18000,0,0.0,11,7
 after,Sales(cleaned),TimePeriod,str,18000,0,0.0,4,เช้า
 after,Sales(cleaned),BranchID,str,18000,12,0.067,7,B005
 after,Sales(cleaned),BranchName,str,18000,0,0.0,7,สาขาเชียงใหม่

@@ -6,7 +6,7 @@ YearMonth,str
 MonthName,str
 DayOfWeekNo,int64
 DayOfWeek,str
-SaleHour,float64
+SaleHour,int64
 TimePeriod,str
 BranchID,str
 BranchName,str

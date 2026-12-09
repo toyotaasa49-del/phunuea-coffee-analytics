@@ -6,7 +6,7 @@ YearMonth,Sales,ปี-เดือน ของ SaleDate,text,2025-12 … 2026-
 MonthName,Sales,ชื่อเดือนภาษาไทยย่อ,text,ม.ค.–ธ.ค.,สร้างใหม่,ธ.ค.
 DayOfWeekNo,Sales,ลำดับวันในสัปดาห์,int,1=จันทร์ … 7=อาทิตย์,สร้างใหม่,1
 DayOfWeek,Sales,ชื่อวันในสัปดาห์,text,จันทร์–อาทิตย์,สร้างใหม่,จันทร์
-SaleHour,Sales,ชั่วโมงของ SaleTime,int,7–17,สร้างใหม่,16.0
+SaleHour,Sales,ชั่วโมงของ SaleTime,int,7–17,สร้างใหม่,7
 TimePeriod,Sales,ช่วงเวลาตามคู่มือ,text,เช้า 07–10:59 / กลางวัน 11–13:59 / บ่าย 14–16:59 / เย็น 17–17:59,สร้างใหม่,เช้า
 BranchID,Sales/Branches,รหัสสาขา (FK) ค่าว่าง → UNKNOWN,text,"B001–B006, UNKNOWN",ต้นฉบับ (ปรับ),B005
 BranchName,Branches,ชื่อสาขา,text,สาขากำแพงเพชร …,join,สาขาเชียงใหม่

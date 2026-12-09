@@ -160,8 +160,9 @@ s["DayOfWeekNo"] = s.SaleDate.dt.day_of_week + 1               # 1=จันท�
 s["DayOfWeek"] = s.SaleDate.dt.day_of_week.map(dict(enumerate(TH_DOW)))
 s["YearMonth"] = s.SaleDate.dt.strftime("%Y-%m")
 s["MonthName"] = s.SaleDate.dt.month.map(lambda m: TH_MON[m - 1])
-hr = tt.dt.hour
+hr = pd.to_datetime(s.SaleTime, format="%H:%M").dt.hour      # คำนวณหลัง merge เพื่อให้ index ตรงกับแถว
 s["SaleHour"] = hr
+assert (s.SaleHour == s.SaleTime.str[:2].astype(int)).all(), "SaleHour ไม่ตรงกับ SaleTime"
 s["TimePeriod"] = np.select([hr < 11, hr < 14, hr < 17], ["เช้า", "กลางวัน", "บ่าย"], "เย็น")
 q = s.Quantity.astype("float")
 fin = s.is_valid_fin

@@ -5,9 +5,13 @@
 |---|---|---|
 | 1 เตรียมข้อมูล | src/01_clean.py | raw/*.csv → 01_Data/Sales_cleaned.csv (18,000×39), cleaning_log, reconciliation, FK/domain check, กราฟก่อน–หลัง |
 | 2 EDA + ภารกิจ 3 | src/02_analysis.py | Sales_cleaned → 02_Method/eda/*, 03_Results/Q1–Q5, EDA_Insights.md |
-| 3 Dashboard | src/03_build_dashboard.py | Sales_cleaned → 03_Dashboard/PhuNuea_Dashboard.html (offline) |
+| 3 Dashboard | src/03_build_dashboard.py | Sales_cleaned → 04_Dashboard/PhuNuea_Dashboard.html (offline) |
 | 4 Data Dictionary | src/04_data_dictionary.py | → Data_Dictionary.csv, Method_Evidence.xlsx (22 sheets), Q1-Q5_Results.xlsx |
-| 5 สไลด์ | src/05_slides.py | → 04_Presentation/PhuNuea_Presentation.pptx |
+| 5 สไลด์ | src/05_slides.py | → 05_Presentation/PhuNuea_Presentation.pptx (10 หน้า), PhuNuea_Appendix_QA.pptx, Presentation_Script.md |
+| 6 คู่มือ | src/06_user_manual.py | → 04_Dashboard/User_Manual_Infographic.png/.pdf |
+| 7 Quick Guide | src/07_quick_guide.py | → 00_QUICK_GUIDE_กรรมการ.png/.pdf |
+
+ตรวจความถูกต้อง: assert ในโค้ด (ผลรวมรายสาขา = ยอดรวม, Gross − Discount = Net, ชั่วโมงขายตรงกับเวลาขาย) และคำนวณตัวเลขหลักซ้ำแบบอิสระจากข้อมูลดิบ ได้ผลตรงกันทุกตัว
 
 ## 2. ข้อมูลก่อน–หลัง (หลักฐาน)
 - `quality_table_summary.csv` — แถว/คอลัมน์/คีย์ซ้ำ/FK match ก่อน–หลัง

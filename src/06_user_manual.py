@@ -1,4 +1,4 @@
-"""Infographic คู่มือการใช้งาน Dashboard (PNG + PDF) -> 03_Dashboard/User_Manual_Infographic.png/.pdf"""
+"""Infographic คู่มือการใช้งาน Dashboard (PNG + PDF) -> 04_Dashboard/User_Manual_Infographic.png/.pdf"""
 import json, sys
 from pathlib import Path
 import matplotlib; matplotlib.use("Agg")
@@ -8,7 +8,7 @@ from matplotlib.patches import FancyBboxPatch
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "03_Dashboard"
+OUT = ROOT / "04_Dashboard"
 for f in ["C:/Windows/Fonts/LeelawUI.ttf", "C:/Windows/Fonts/tahoma.ttf"]:
     if Path(f).exists():
         font_manager.fontManager.addfont(f); plt.rcParams["font.family"] = font_manager.FontProperties(fname=f).get_name(); break
