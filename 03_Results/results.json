@@ -1631,9 +1631,11 @@
     "days": 171,
     "lines_per_day": 47.5,
     "units_per_day": 78.09,
+    "cups_per_day": 71.95,
     "net_per_day": 5035.79,
     "gp_per_day": 2956.75,
     "units_per_day_lift_pct": 0.0,
+    "cups_per_day_lift_pct": 0.0,
     "net_per_day_lift_pct": 0.0,
     "gp_per_day_lift_pct": 0.0
    },
@@ -1642,9 +1644,11 @@
     "days": 41,
     "lines_per_day": 49.61,
     "units_per_day": 83.61,
+    "cups_per_day": 76.78,
     "net_per_day": 4991.24,
     "gp_per_day": 2728.27,
     "units_per_day_lift_pct": 7.06,
+    "cups_per_day_lift_pct": 6.71,
     "net_per_day_lift_pct": -0.88,
     "gp_per_day_lift_pct": -7.73
    },
@@ -1653,9 +1657,11 @@
     "days": 30,
     "lines_per_day": 49.27,
     "units_per_day": 83.5,
+    "cups_per_day": 75.67,
     "net_per_day": 4751.56,
     "gp_per_day": 2536.93,
     "units_per_day_lift_pct": 6.92,
+    "cups_per_day_lift_pct": 5.16,
     "net_per_day_lift_pct": -5.64,
     "gp_per_day_lift_pct": -14.2
    },
@@ -1664,9 +1670,11 @@
     "days": 123,
     "lines_per_day": 51.51,
     "units_per_day": 85.91,
+    "cups_per_day": 78.46,
     "net_per_day": 5247.9,
     "gp_per_day": 2993.01,
     "units_per_day_lift_pct": 10.01,
+    "cups_per_day_lift_pct": 9.05,
     "net_per_day_lift_pct": 4.21,
     "gp_per_day_lift_pct": 1.23
    }

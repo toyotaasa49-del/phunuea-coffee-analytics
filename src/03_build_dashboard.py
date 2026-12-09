@@ -57,8 +57,20 @@ D["prep"] = dict(
     impact=rd(M / "stats_impact_before_after.csv").to_dict("records"),
     dict=rd(M / "Data_Dictionary.csv").to_dict("records"),
 )
+# ---- Timeliness: ข้อมูลล่าสุดถึงเมื่อไร ห่างจากวันจัดทำกี่วัน
+last = pd.to_datetime(s.SaleDate + " " + s.SaleTime).max(); first = pd.to_datetime(s.SaleDate).min(); now = dt.datetime.now()
+raw_m = max((ROOT / "raw" / f).stat().st_mtime for f in ["Data-Sales.csv", "Branches.csv", "Products.csv"] if (ROOT / "raw" / f).exists())
+ndays = pd.to_datetime(s.SaleDate).nunique()
+TL = [dict(item="ช่วงข้อมูล", value=f"{first:%Y-%m-%d} ถึง {last:%Y-%m-%d}", note="ครบ 12 เดือน"),
+      dict(item="ข้อมูลถึง (รายการล่าสุด)", value=f"{last:%Y-%m-%d %H:%M}", note="ใช้เป็นเวลาตัดข้อมูลเดียวกันทุกหน้า/สไลด์"),
+      dict(item="จำนวนวันที่มีข้อมูล", value=f"{ndays} / {(last.normalize() - first).days + 1} วัน", note="ไม่มีวันขาดหาย" if ndays == (last.normalize() - first).days + 1 else "มีวันขาดหาย"),
+      dict(item="ได้รับไฟล์ข้อมูลดิบ", value=dt.datetime.fromtimestamp(raw_m).strftime("%Y-%m-%d"), note="วันที่แก้ไขล่าสุดของไฟล์ใน raw/"),
+      dict(item="ตรวจสอบ/สร้างรายงาน", value=now.strftime("%Y-%m-%d %H:%M"), note="รันอัตโนมัติด้วย run_all.ps1"),
+      dict(item="ความล่าช้าของข้อมูล", value=f"{(now.date() - last.date()).days} วัน", note="นับจากรายการล่าสุดถึงวันจัดทำรายงาน")]
+D["timeliness"] = TL
+pd.DataFrame(TL).to_csv(ROOT / "02_Method" / "timeliness.csv", index=False, encoding="utf-8-sig")
 payload = "window.DASH=" + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + ";"
-html = (ROOT / "src" / "dashboard_template.html").read_text(encoding="utf-8").replace("/*__DATA__*/", payload, 1)
+html = (ROOT / "src" / "dashboard_template.html").read_text(encoding="utf-8").replace("/*__DATA__*/", payload, 1).replace("__ASOF__", f"{last:%Y-%m-%d %H:%M}")
 (OUT / "PhuNuea_Dashboard.html").write_text(html, encoding="utf-8")
 print("dashboard size KB", round(len(html.encode()) / 1024))
 # GitHub Pages (main branch, /docs): สำเนาเดียวกันสำหรับลิงก์ออนไลน์สาธารณะ

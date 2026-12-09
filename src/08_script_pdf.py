@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""สคริปต์นำเสนอฉบับพกพา -> 05_Presentation/Presentation_Script.pdf
+"""สคริปต์นำเสนอฉบับพกพา -> 06_Speaker_Script/Presentation_Script.pdf (แยกจากไฟล์นำเสนอ)
 อ่านโน้ตพูดจาก PhuNuea_Presentation.pptx และภาพสไลด์จาก PhuNuea_Presentation.pdf (คำถาม-คำตอบอยู่ในไฟล์นี้)
 แล้วพิมพ์เป็น PDF ด้วย Microsoft Edge / Chrome แบบ headless"""
 import base64, html, re, subprocess, sys
@@ -47,7 +47,9 @@ QA = [("ทำไมไม่ลบแถวที่มีปัญหาทิ
       ("โปรโมชั่นทำให้กำไรลดจริงหรือ?", "เป็นความสัมพันธ์ ไม่ใช่เหตุและผล เพราะไม่มีกลุ่มควบคุม จึงเสนอทดลอง A/B ก่อนตัดสินใจถาวร", "ภาคผนวก หน้า 11–12"),
       ("ถ้าเว็บออนไลน์ใช้ไม่ได้?", "เปิด 04_Dashboard/PhuNuea_Dashboard.html บนเครื่องได้ทันที หรือรัน run_all.ps1 สร้างใหม่ทั้งหมด", "ไฟล์ 04_Dashboard/PhuNuea_Dashboard.html"),
       ("พิสูจน์ความเร็วอย่างไร?", "วัดด้วย performance.now() กดปุ่มทดสอบให้ดูสดได้ ผลอยู่ใน performance_test.md ข้อมูลคำนวณล่วงหน้า ไม่ใช้ไลบรารีภายนอก", "ภาคผนวก หน้า 15"),
-      ("ใช้ AI ช่วยตรงไหน?", "ใช้ช่วยแนะนำโค้ดตามที่กติกาอนุญาต ทีมเข้าใจและอธิบายได้ทุกขั้น และตรวจตัวเลขทุกตัวด้วย reconciliation, assert ในโค้ด และการคำนวณซ้ำจากข้อมูลดิบ", "02_Method/reconciliation.csv")]
+      ("ใช้ AI ช่วยตรงไหน?", "ใช้ช่วยแนะนำโค้ดตามที่กติกาอนุญาต ทีมเข้าใจและอธิบายได้ทุกขั้น และตรวจตัวเลขทุกตัวด้วย reconciliation, assert ในโค้ด และการคำนวณซ้ำจากข้อมูลดิบ", "02_Method/reconciliation.csv"),
+      ("ระบบล็อกอินปลอดภัยแค่ไหน?", "เป็นบัญชีทดสอบแบบอ่านอย่างเดียวสำหรับกรรมการ ตรวจรหัสในเบราว์เซอร์ (เก็บเป็นค่าแฮช ไม่ใช่ข้อความตรง) ข้อมูลเป็นชุดข้อมูลของโจทย์และไม่มีข้อมูลส่วนบุคคล ถ้าใช้จริงจะย้ายไปล็อกอินฝั่งเซิร์ฟเวอร์", "README.md (บัญชีทดสอบ) · แดชบอร์ดหน้าเข้าสู่ระบบ"),
+      ("ทำไมข้อ 4 นับเป็นแก้ว?", "นับเฉพาะเครื่องดื่ม (หน่วย แก้ว) ไม่รวมเบเกอรี (หน่วย ชิ้น) เพื่อไม่ให้หน่วยปนกัน วันพิเศษเครื่องดื่ม +6.7% ต่อวัน (ถ้ารวมทุกหน่วย +7.1%) ข้อสรุปไม่เปลี่ยน", "03_Results/Q4_promo_day_lift.csv")]
 
 css = """
 @page { size: A4; margin: 12mm 12mm 14mm 12mm; }
@@ -130,7 +132,8 @@ browsers = [Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
             Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")]
 exe = next((b for b in browsers if b.exists()), None)
 if exe is None: sys.exit("ไม่พบ Edge/Chrome สำหรับพิมพ์ PDF")
-pdf = OUT / "Presentation_Script.pdf"
+SCR = ROOT / "06_Speaker_Script"; SCR.mkdir(exist_ok=True)
+pdf = SCR / "Presentation_Script.pdf"
 subprocess.run([str(exe), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                 f"--print-to-pdf={pdf}", tmp.resolve().as_uri()], check=True, timeout=120,
                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

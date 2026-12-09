@@ -61,7 +61,7 @@ rows = [("ข้อมูล", "ทำความสะอาดอย่าง
         ("ระบบ", "แดชบอร์ดและวิธีใช้", "ลิงก์ด้านบน · 04_Dashboard/User_Manual_Infographic.pdf"),
         ("", "ผลทดสอบความเร็ว", "04_Dashboard/evidence/performance_test.md · ปุ่มทดสอบในแดชบอร์ด"),
         ("นำเสนอ", "สไลด์", "05_Presentation/PhuNuea_Presentation.pdf (10 หน้า)"),
-        ("", "สคริปต์ + หลักฐานตอบคำถาม", "05_Presentation/Presentation_Script.pdf · PhuNuea_Appendix_QA.pdf"),
+        ("", "สคริปต์ + หลักฐานตอบคำถาม", "06_Speaker_Script/Presentation_Script.pdf · 05_Presentation/PhuNuea_Appendix_QA.pdf"),
         ("วิธีทำ", "สรุปขั้นตอนทั้งหมด", "02_Method/Method_Report.md · โค้ดทั้งหมดในโฟลเดอร์ src/")]
 y0, rh = 66.8, 3.55
 box(4, y0 - rh * len(rows) - 0.8, 92, rh * len(rows) + 1.6, WHITE, "#C9D6CE")
@@ -83,9 +83,9 @@ for i, (a, b) in enumerate(nums):
 head(51, y, "5", "โฟลเดอร์ (เรียงตามลำดับงาน)")
 tree = [("01_Data", "ข้อมูลที่ทำความสะอาดแล้ว"), ("02_Method", "วิธีทำ + หลักฐานก่อน–หลัง + EDA"),
         ("03_Results", "คำตอบ 5 ข้อ (ตาราง/กราฟ)"), ("04_Dashboard", "แดชบอร์ด + คู่มือ + ผลความเร็ว"),
-        ("05_Presentation", "สไลด์ + สคริปต์ + ภาคผนวก Q&A"), ("src · raw", "โค้ดทั้งหมด · ข้อมูลดิบ (ไม่แก้ไข)")]
+        ("05_Presentation", "สไลด์ + ภาคผนวก Q&A"), ("06_Speaker_Script", "สคริปต์พูด (แยกจากสไลด์)"), ("src · raw", "โค้ดทั้งหมด · ข้อมูลดิบ (ไม่แก้ไข)")]
 for i, (a, b) in enumerate(tree):
-    yy = 27.2 - i * 3.3
+    yy = 27.2 - i * 2.95
     t(52.5, yy, a, 8.8, GREEN, True); t(70, yy, b, 8.2)
 t(52.5, 6.9, "รันใหม่ทั้งหมด: pip install -r requirements.txt แล้ว .\\run_all.ps1", 8.2, MUTED)
 

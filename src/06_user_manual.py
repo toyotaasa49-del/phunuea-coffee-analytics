@@ -38,7 +38,7 @@ ax.text(5, 132.3, "ฉบับย่อ 1 หน้า · สำหรับผ
         fontsize=9.5, color="#E3EFE8", va="top")
 
 # step 1-3 row
-steps = [("1", "เปิด + ล็อกอิน", "คอม/มือถือ เปิดลิงก์\ntoyotaasa49-del.github.io/\nphunuea-coffee-analytics\nบัญชีทดสอบใน Quick Guide"),
+steps = [("1", "เปิด + ล็อกอิน", "คอม/มือถือ เปิดลิงก์\ntoyotaasa49-del.github.io/\nphunuea-coffee-analytics\nชื่อผู้ใช้: judge\nรหัสผ่าน: PhuNuea2569"),
          ("2", "ดูภาพรวม", "ตัวเลขหลัก 7 ตัวด้านบน\n+ การ์ดคำตอบ 5 ข้อ\nคลิกการ์ด = เข้าหน้ารายละเอียด"),
          ("3", "กรองข้อมูล", "สาขา · ทำเล · ช่วงวันที่\nประเภทสินค้า · ช่องทาง\nทุกกราฟ/ข้อความคำนวณใหม่")]
 for i, (n, h, d) in enumerate(steps):

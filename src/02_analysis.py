@@ -313,15 +313,16 @@ q4loc["gp_per_line"] = q4loc.gp / q4loc.lines
 q4loc["share_lines_pct"] = q4loc.lines / q4loc.groupby(level=0).lines.transform("sum") * 100
 q4loc.round(3).to_csv(RES / "Q4_promotion_by_location.csv", encoding="utf-8-sig")
 # lift on promo days: compare daily volume on promo days vs normal days
-dd = fin.groupby("SaleDate").agg(lines=("SaleID", "count"), units=("Quantity", "sum"), net=("NetSales", "sum"), gp=("GrossProfit", "sum"))
+dd = fin.assign(cups=fin.Quantity.where(fin.Unit == "แก้ว", 0)).groupby("SaleDate").agg(  # cups = เฉพาะเครื่องดื่ม (หน่วย แก้ว) ไม่รวมเบเกอรี (ชิ้น)
+    lines=("SaleID", "count"), units=("Quantity", "sum"), cups=("cups", "sum"), net=("NetSales", "sum"), gp=("GrossProfit", "sum"))
 dd = dd.reindex(pd.date_range("2025-12-01", "2026-11-30"), fill_value=0)
 dd["special_day"] = dd.index.day.isin([5, 10, 15, 20, 25, 30]); dd["season_month"] = dd.index.month.isin([12, 1, 4, 5, 11])
 dd["day_type"] = np.select([dd.special_day & dd.season_month, dd.special_day, dd.season_month],
                            ["วันพิเศษในเดือนฤดูกาล", "วันพิเศษ (นอกฤดูกาล)", "เดือนฤดูกาล (วันปกติ)"], "วันปกติ นอกฤดูกาล")
-lift = dd.groupby("day_type").agg(days=("lines", "size"), lines_per_day=("lines", "mean"), units_per_day=("units", "mean"),
+lift = dd.groupby("day_type").agg(days=("lines", "size"), lines_per_day=("lines", "mean"), units_per_day=("units", "mean"), cups_per_day=("cups", "mean"),
                                   net_per_day=("net", "mean"), gp_per_day=("gp", "mean"))
 base = lift.loc["วันปกติ นอกฤดูกาล"]
-for c in ["units_per_day", "net_per_day", "gp_per_day"]: lift[c + "_lift_pct"] = (lift[c] / base[c] - 1) * 100
+for c in ["units_per_day", "cups_per_day", "net_per_day", "gp_per_day"]: lift[c + "_lift_pct"] = (lift[c] / base[c] - 1) * 100
 lift.round(2).to_csv(RES / "Q4_promo_day_lift.csv", encoding="utf-8-sig")
 # location lift of special-day + season by location
 ddl = finb.groupby(["LocationType", "SaleDate"]).agg(units=("Quantity", "sum"), net=("NetSales", "sum"), gp=("GrossProfit", "sum")).reset_index()
@@ -435,7 +436,7 @@ ins = f"""# EDA Insights (ข้อมูล v1.0 · 1 ธ.ค. 2568 – 30 พ.
 | 2 | ทำเลกำหนดวันขายดี: {best_loc[0]} วัน{best_loc[1]} สูงสุด, {worst_loc[0]} วัน{worst_loc[1]} ต่ำสุด | {loc_dow_avg.stack().max():,.0f} vs {loc_dow_avg.stack().min():,.0f} บาท/วัน/สาขา (Δ {(loc_dow_avg.stack().max()/loc_dow_avg.stack().min()-1)*100:.0f}%) | ข้อ 3: เลือกวันหยุดแยกตามสาขา |
 | 3 | เวลารอสัมพันธ์เชิงลบระดับปานกลางกับความพึงพอใจ | Spearman ρ = {q5['spearman']:.2f}, Pearson r = {q5['pearson']:.2f} (n = {q5['rated_n']:,}); คะแนน ≤10 นาที {q5['sat_le10']:.2f} vs >10 นาที {q5['sat_gt10']:.2f} | ข้อ 5: KPI รอเกิน 10 นาที < 10% |
 | 4 | ยอดขายมีฤดูกาล: พ.ย. สูงสุด, เม.ย.–พ.ค. ต่ำสุด (ช่วงปิดภาคเรียน) | สูงสุด {mon.net_per_day.max():,.0f} ({mon.net_per_day.idxmax()}) vs ต่ำสุด {mon.net_per_day.min():,.0f} บาท/วัน ({mon.net_per_day.idxmin()}); Δ {(mon.net_per_day.max()/mon.net_per_day.min()-1)*100:.0f}% | ข้อ 2/4: วางสต็อกและโปรตามฤดูกาล/ทำเล |
-| 5 | ข้อมูลขาดหายน้อยและไม่ขาดร่วมกัน | ค่าว่างสูงสุด SatisfactionScore {R['missing']['SatisfactionScore']:.1f}%; co-missing ระหว่างฟิลด์ = 0 แถว | ใช้ข้อมูลตามตัวชี้วัด (ไม่ลบทั้งแถว) |
+| 5 | ข้อมูลขาดหายน้อย และไม่พบการขาดร่วมกัน | ค่าว่างสูงสุด SatisfactionScore {R['missing']['SatisfactionScore']:.1f}% (720 แถว = ลูกค้าไม่ได้ประเมิน); co-missing ระหว่างฟิลด์ = 0 แถว | ใช้ข้อมูลตามตัวชี้วัด (ไม่ลบทั้งแถว ไม่เติมคะแนน) · ข้อจำกัด: ยืนยันไม่ได้ว่าการไม่ประเมินเป็นแบบสุ่ม |
 
 **Outliers:** Quantity IQR-outlier (>3.5 หน่วย) {out.iloc[0].n_iqr_outliers:.0f} แถว ({out.iloc[0].pct_iqr:.1f}%), WaitingTime (>17.5 นาที) {out.iloc[1].n_iqr_outliers:.0f} แถว ({out.iloc[1].pct_iqr:.1f}%) — อยู่ในโดเมนธุรกิจ จึงคงไว้; ค่าผิดกฎธุรกิจ (999, −5, 0, −1, 6) จัดการแล้วใน 01_clean.py
 
