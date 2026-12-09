@@ -63,11 +63,54 @@ svg text{fill:var(--ink);font-family:inherit}
 .backtop{font-size:12.5px}
 footer{color:var(--muted);font-size:11.5px;padding:12px 16px;text-align:center}
 .tooltip{position:fixed;pointer-events:none;background:#222;color:#fff;padding:4px 8px;border-radius:6px;font-size:12px;display:none;z-index:50}
-@media (max-width:700px){header{position:static}main{padding:12px}h2{font-size:18px}body{overflow-wrap:anywhere}.filters select,.filters input{min-width:0;width:100%}.filters label{flex:1 1 45%}}
-@media print{header nav,.filters button,.toolbar,#perfcard{display:none}.page{display:block!important;page-break-after:always}body{background:#fff}.card{break-inside:avoid}}
+.mobonly{display:none}
+#crumb,#crumb[aria-label]{display:block;overflow:visible;margin-top:0}#crumb a{border:0;padding:0;display:inline;color:var(--c1)}
+#login{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+#login form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;width:min(380px,100%);display:grid;gap:12px}
+#login h2{margin:0;font-size:20px;color:var(--c1)}
+#login input{width:100%;margin-top:4px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+#login button{padding:11px;font-size:16px}
+#login .hint{font-size:12.5px;color:var(--muted);background:var(--accent-soft);padding:8px 10px;border-radius:8px}
+#loginErr{color:var(--bad);font-size:13px;min-height:1em}
+@media (max-width:700px){
+  body{font-size:15px;overflow-wrap:anywhere}
+  header{padding:8px 10px}
+  .brand h1{font-size:16px}.brand small{display:none}
+  .mobonly{display:inline-block}
+  nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-top:6px}
+  nav::-webkit-scrollbar{display:none}
+  nav a{flex:none;padding:9px 13px;font-size:14px}
+  .filters{display:none}
+  header.fopen .filters{display:flex}
+  .filters select,.filters input{min-width:0;width:100%;font-size:16px;padding:8px}
+  .filters label{flex:1 1 45%}
+  .filters button{flex:1 1 100%;padding:10px}
+  button{padding:8px 12px}
+  main{padding:10px}
+  h2{font-size:18px}
+  .k6{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi .v{font-size:20px}
+  .card{padding:12px}
+  .insight{font-size:14.5px}
+  .svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .svgwrap svg{min-width:560px;max-height:none}
+  .svgwrap::after{content:"← ปัดซ้าย–ขวาเพื่อดูกราฟเต็ม →";display:block;text-align:center;font-size:11.5px;color:var(--muted);padding-top:4px;position:sticky;left:0}
+  .tw{max-height:none}
+  table{font-size:13px}
+}
+@media print{header nav,.filters button,.toolbar,#perfcard,#login,.mobonly{display:none!important}.page{display:block!important;page-break-after:always}body{background:#fff}.card{break-inside:avoid}}
 </style>
 </head>
 <body>
+<div id="login" style="display:none"><form id="loginForm" autocomplete="off">
+  <h2>☕ ภูเหนือ Dashboard</h2>
+  <div class="muted">เข้าสู่ระบบด้วยบัญชีทดสอบสำหรับกรรมการ</div>
+  <label>ชื่อผู้ใช้<br><input id="lu" autocapitalize="off" spellcheck="false" required></label>
+  <label>รหัสผ่าน<br><input id="lp" type="password" required></label>
+  <div id="loginErr" role="alert"></div>
+  <button class="primary" type="submit">เข้าสู่ระบบ</button>
+  <div class="hint">บัญชีทดสอบอยู่ใน Quick Guide สำหรับกรรมการ · สิทธิ์: ดูข้อมูล กรอง ค้นหา และส่งออกได้ทุกหน้า (อ่านอย่างเดียว)</div>
+</form></div>
 <div id="loading">⏳ กำลังโหลดข้อมูลแดชบอร์ด…</div>
 <div id="err"></div>
 <header>
@@ -75,7 +118,9 @@ footer{color:var(--muted);font-size:11.5px;padding:12px 16px;text-align:center}
     <div><h1>☕ แดชบอร์ดร้านกาแฟภูเหนือ</h1>
       <small>ข้อมูล: Sales_cleaned v1.0 (18,000 รายการ) · ช่วง 1 ธ.ค. 2568 – 30 พ.ย. 2569 · หน่วยเงิน: บาท · กำไร = กำไรขั้นต้น</small></div>
     <div style="display:flex;gap:6px">
+      <button class="mobonly primary" id="fToggle" onclick="toggleFilters()" aria-expanded="false" aria-controls="filters">⚙ ตัวกรอง</button>
       <button onclick="window.print()" title="บันทึกเป็น PDF ผ่านหน้าต่างพิมพ์">🖨️ PDF</button>
+      <button onclick="logout()" title="ออกจากระบบ">ออก</button>
       <button onclick="toggleTheme()" title="สลับโหมดสว่าง/มืด">🌓</button>
     </div>
   </div>
@@ -89,7 +134,7 @@ footer{color:var(--muted);font-size:11.5px;padding:12px 16px;text-align:center}
     <a href="#data" data-p="data">🔎 ข้อมูล</a>
     <a href="#quality" data-p="quality">✅ คุณภาพข้อมูล</a>
   </nav>
-  <div class="filters">
+  <div class="filters" id="filters">
     <label>สาขา<select id="fBranch"></select></label>
     <label>ทำเล<select id="fLoc"></select></label>
     <label>ตั้งแต่วันที่<input type="date" id="fFrom" min="2025-12-01" max="2026-11-30" value="2025-12-01"></label>
@@ -251,7 +296,7 @@ function applyFilters(src){
     }
     F.days = F.b>=F.a ? F.b-F.a+1 : 0;
     F.dowDays = [0,0,0,0,0,0,0]; for(let d=F.a; d<=F.b; d++) F.dowDays[d%7]++;
-    fInfo.textContent = `${IDX.length.toLocaleString()} รายการ · ${F.days} วัน`;
+    fInfo.textContent = `${IDX.length.toLocaleString()} รายการ · ${F.days} วัน`; { const n=filterCount(); fToggle.textContent = n? `⚙ ตัวกรอง (${n})` : "⚙ ตัวกรอง"; }
     render();
   }catch(e){ showErr("เกิดข้อผิดพลาดในการคำนวณ: "+e.message+" — กด ↺ รีเซ็ตตัวกรอง"); console.error(e); }
   const ms = performance.now()-t; perfLog.push({ts:new Date().toISOString(), event: src||"filter", rows: IDX.length, ms: +ms.toFixed(1)});
@@ -537,6 +582,21 @@ function runBench(){ const sv=[fBranch.value,fFrom.value,fTo.value];
   fBranch.value=sv[0]; fFrom.value=sv[1]; fTo.value=sv[2]; applyFilters("bench-restore"); }
 function exportPerf(){ csvDownload("dashboard_performance_log.csv", ["timestamp","event","rows","ms"], perfLog.map(p=>[p.ts,p.event,p.rows,p.ms])); }
 function render(){ renderQ1(); renderQ2(); renderQ3(); renderQ4(); renderQ5(); renderOverview(); renderData(); }
+// ---------- mobile filter drawer ----------
+function toggleFilters(force){ const h=document.querySelector("header"); const o = force===undefined ? !h.classList.contains("fopen") : force;
+  h.classList.toggle("fopen",o); fToggle.setAttribute("aria-expanded",o); }
+function filterCount(){ let n=0; if(fBranch.value!=="")n++; if(fLoc.value)n++; if(fCat.value)n++; if(fCh.value!=="")n++; if(fFrom.value!==fFrom.min||fTo.value!==fTo.max)n++; return n; }
+// ---------- test-account gate (บัญชีทดสอบสำหรับกรรมการ; ข้อมูลเป็นแบบอ่านอย่างเดียว) ----------
+const TEST_USER="judge", TEST_HASH="8d708e77";
+function h8(s){ let h=0x811c9dc5; for(const c of s){ h^=c.codePointAt(0); h=Math.imul(h,0x01000193)>>>0; } return h.toString(16).padStart(8,"0"); }
+function authed(){ try{ return sessionStorage.getItem("pn-auth")==="1"; }catch(e){ return window.__pnAuth===true; } }
+function logout(){ try{ sessionStorage.removeItem("pn-auth"); }catch(e){} window.__pnAuth=false; showLogin(); }
+function showLogin(){ const L=document.getElementById("login"); L.style.display="flex"; setTimeout(()=>document.getElementById("lu").focus(),50); }
+document.getElementById("loginForm").addEventListener("submit", ev=>{ ev.preventDefault();
+  const u=document.getElementById("lu").value.trim().toLowerCase(), p=document.getElementById("lp").value;
+  if (u===TEST_USER && h8(p)===TEST_HASH){ try{ sessionStorage.setItem("pn-auth","1"); }catch(e){} window.__pnAuth=true; document.getElementById("login").style.display="none"; document.getElementById("loginErr").textContent=""; }
+  else { document.getElementById("loginErr").textContent="ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง — ตรวจตัวพิมพ์เล็ก/ใหญ่ หรือดูบัญชีใน Quick Guide"; } });
+if (!authed()) showLogin();
 // ---------- routing ----------
 function route(){ const p=(location.hash||"#overview").slice(1); const ok=document.getElementById("p-"+p)?p:"overview";
   document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active", s.id==="p-"+ok));

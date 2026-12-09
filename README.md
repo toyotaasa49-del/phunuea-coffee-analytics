@@ -10,7 +10,7 @@
 | **2. Method** | `02_Method/Data_Dictionary.csv`, `Method_Evidence.xlsx` (Data Dictionary, โปรไฟล์ก่อน–หลัง, Cleaning Log, Reconciliation, ผล EDA), `quality_*.csv`, `cleaning_log.csv`, `reconciliation.csv`, **`fk_check_before_after.csv`, `domain_check_before_after.csv`, `stats_impact_before_after.csv`, `1_2_before_after.png`**, `eda/*.png|csv`, **`EDA_Insights.md`, `Method_Report.md`**, สคริปต์ใน `src/` |
 | **3. Dashboard** | `03_Dashboard/PhuNuea_Dashboard.html` (ไฟล์เดียว ออฟไลน์, มี breadcrumb) + `User_Manual_Infographic.png/.pdf` (คู่มือ 1 หน้า) + `evidence/performance_test.md` |
 | **Online** | `docs/index.html` = สำเนาแดชบอร์ดสำหรับ GitHub Pages (สร้างโดย 03_build_dashboard.py) |
-| **4. Presentation** | `04_Presentation/PhuNuea_Presentation.pptx` (17 สไลด์) + หลักฐาน `03_Results/*.csv|png`, `Q1-Q5_Results.xlsx`, `results.json` |
+| **4. Presentation** | `04_Presentation/PhuNuea_Presentation.pptx` (18 สไลด์ + PDF, มีโน้ตพูดรวม 10 นาที) + `Presentation_Script.md` (สคริปต์พูด + เตรียม Q&A) + หลักฐาน `03_Results/*.csv|png`, `Q1-Q5_Results.xlsx`, `results.json` |
 
 **สำหรับกรรมการ:** เริ่มที่ `QUICK_GUIDE_กรรมการ.md` (จับคู่เกณฑ์ → ไฟล์หลักฐาน)
 
