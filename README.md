@@ -14,6 +14,8 @@
 **สำหรับกรรมการ:** เริ่มที่ `QUICK_GUIDE_กรรมการ.md` (จับคู่เกณฑ์ → ไฟล์หลักฐาน)
 
 ## วิธีเปิดแดชบอร์ด
+**ออนไลน์:** https://claude.ai/artifact/3v7rdJh317Md69qAhadkfF (ต้องให้เจ้าของแชร์สิทธิ์ก่อน) · **ออฟไลน์ (สำรอง):** ไฟล์ด้านล่าง
+
 ดับเบิลคลิก `03_Dashboard/PhuNuea_Dashboard.html` → เปิดด้วย Chrome หรือ Edge (ไม่ต้องติดตั้ง/ไม่ต้องใช้อินเทอร์เน็ต)
 - เมนูบน: ภาพรวม · ข้อ 1–5 · ข้อมูล (ค้นหา/ส่งออก CSV) · คุณภาพข้อมูล (Cleaning log + ทดสอบความเร็ว)
 - ตัวกรอง: สาขา ทำเล ช่วงวันที่ ประเภทสินค้า ช่องทาง · ปุ่ม ↺ รีเซ็ต · ปุ่ม 🖨️ PDF · ปุ่ม 🌓 โหมดมืด
@@ -23,7 +25,8 @@
 เครื่องมือ: Python 3.13, pandas 3.1, numpy, matplotlib 3.11, openpyxl, python-pptx, Pillow (Windows 11, ฟอนต์ Leelawadee UI)
 ```
 pip install -r requirements.txt
-.un_all.ps1                     # รันทุกขั้นในคำสั่งเดียว (หรือ bash run_all.sh)
+.
+un_all.ps1                     # รันทุกขั้นในคำสั่งเดียว (หรือ bash run_all.sh)
 # หรือทีละขั้น:
 python src/01_clean.py            # ภารกิจ 1: ตรวจ/ทำความสะอาด/สร้างตัวแปร → 01_Data, 02_Method
 python src/02_analysis.py         # ภารกิจ 2–3: EDA + ตอบคำถาม 5 ข้อ → 02_Method/eda, 03_Results

@@ -1,6 +1,6 @@
 # Quick Guide สำหรับกรรมการ — ร้านกาแฟภูเหนือ (5 นาที)
 
-1. **เปิด Dashboard:** ดับเบิลคลิก `03_Dashboard/PhuNuea_Dashboard.html` (Chrome/Edge, ออฟไลน์ ไม่ต้องล็อกอิน)
+1. **เปิด Dashboard ออนไลน์:** https://claude.ai/artifact/3v7rdJh317Md69qAhadkfF · **สำรองออฟไลน์:** ดับเบิลคลิก `03_Dashboard/PhuNuea_Dashboard.html` (Chrome/Edge, ออฟไลน์ ไม่ต้องล็อกอิน)
 2. **ดูคู่มือ 1 หน้า:** `03_Dashboard/User_Manual_Infographic.pdf`
 3. **ดูสไลด์:** `04_Presentation/PhuNuea_Presentation.pptx` (17 สไลด์)
 4. **รันซ้ำทั้งหมด:** `pip install -r requirements.txt` แล้ว `.\run_all.ps1` (≈1 นาที)

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ภูเหนือ Dashboard</title>
+<meta name="claude:search" content="Interactive sales dashboard for a six-branch coffee shop chain in northern Thailand, built for a student data analytics competition. Viewers filter by branch, location type, date range, category and channel to see sales, gross profit, menu performance, best weekly closing day, promotion effects and service wait times versus satisfaction. Green and caramel KPI cards with bar, line and heatmap charts, in Thai.">
 <style>
 :root{
   --bg:#f6f4ef; --card:#ffffff; --ink:#1f2a24; --muted:#5f6b64; --line:#e2ded5;
@@ -359,8 +360,11 @@ function sortT(el,j){ const t=TBL[el]; t.dir = t.sort===j? -t.dir : -1; t.sort=j
 function csvDownload(name, header, rows){
   const q=v=>{ v=v==null?"":String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
   const txt="﻿"+[header.map(q).join(","), ...rows.map(r=>r.map(q).join(","))].join("\r\n");
+  if (DL) { DL.save({filename:name, data:new Blob([txt],{type:"text/csv;charset=utf-8"})}).catch(()=>{}); return; }
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
+// ออนไลน์ (claude.ai artifact): ใช้ระบบดาวน์โหลดของแพลตฟอร์ม; ออฟไลน์: ใช้ลิงก์ดาวน์โหลดปกติ
+let DL=null; try{ if(window.claude&&window.claude.use) window.claude.use("downloads").then(d=>{DL=d;}).catch(()=>{}); }catch(e){}
 function exportTable(el,name){ const t=TBL[el]; if(!t) return; csvDownload(name, t.cols.map(c=>c.h), t.rows.map(r=>t.cols.map(c=>typeof r[c.k]==="number"? +r[c.k].toFixed(4): r[c.k]))); }
 
 // ---------- pages ----------
