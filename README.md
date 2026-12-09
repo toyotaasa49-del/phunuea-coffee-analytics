@@ -20,7 +20,7 @@
 | `01_Data/` | ข้อมูลที่ทำความสะอาดแล้ว: `Sales_cleaned.csv` (18,000 แถว 39 คอลัมน์), `Branches_cleaned.csv`, `Products_cleaned.csv`, `PhuNuea_cleaned.xlsx`, ไฟล์ตัวอย่าง `Sales_sample_200.csv` |
 | `02_Method/` | วิธีทำและหลักฐาน: `Method_Report.md`, `cleaning_log.csv`, `reconciliation.csv`, ตรวจก่อน–หลัง (`quality_*`, `fk_check_*`, `domain_check_*`, `stats_impact_*`, `1_2_before_after.png`), `Data_Dictionary.csv`, `Method_Evidence.xlsx`, EDA ใน `eda/` + `EDA_Insights.md` |
 | `03_Results/` | คำตอบ 5 ข้อ: ตารางและกราฟ `Q1–Q5_*`, `Q1-Q5_Results.xlsx`, `results.json` |
-| `04_Dashboard/` | `PhuNuea_Dashboard.html`, คู่มือ 1 หน้า `User_Manual_Infographic.png/.pdf`, ผลทดสอบความเร็ว `evidence/` (ผลทดสอบความเร็ว + ภาพหน้าจอ) |
+| `04_Dashboard/` | `PhuNuea_Dashboard.html`, คู่มือ `User_Manual_Infographic.pdf` (2 หน้า: วิธีใช้ + ภาพหน้าจอจริง; .png = หน้า 1), ผลทดสอบความเร็ว `evidence/` (ผลทดสอบความเร็ว + ภาพหน้าจอ) |
 | `05_Presentation/` | สไลด์ 10 หน้า `PhuNuea_Presentation.pptx/.pdf` |
 | `src/` | โค้ด 8 ไฟล์ (01–08) |
 | `raw/` | ข้อมูลต้นฉบับ (ไม่แก้ไข) |
@@ -41,7 +41,7 @@ pip install -r requirements.txt
 | `src/03_build_dashboard.py` | สร้างแดชบอร์ด | `04_Dashboard/`, `docs/` |
 | `src/04_data_dictionary.py` | Data Dictionary + Excel หลักฐาน | `02_Method/`, `03_Results/` |
 | `src/05_slides.py` | สไลด์นำเสนอ (มีโน้ตผู้พูดในไฟล์ pptx) | `05_Presentation/` |
-| `src/06_user_manual.py` | คู่มือ 1 หน้า | `04_Dashboard/` |
+| `src/06_user_manual.py` | คู่มือ 2 หน้า (วิธีใช้ + ภาพหน้าจอ) | `04_Dashboard/` |
 | `src/07_quick_guide.py` | Quick Guide กรรมการ | `00_QUICK_GUIDE_กรรมการ.png/.pdf` |
 
 ## สรุปการทำความสะอาด (รายละเอียดใน `02_Method/cleaning_log.csv`)
