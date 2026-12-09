@@ -15,5 +15,4 @@ try {
   }
   $pp.Quit()
 } catch { Write-Host "ข้าม: ไม่พบ PowerPoint (ใช้ PDF เดิม)" }
-Write-Host "== 08_script_pdf"; python -I "src\08_script_pdf.py"; if ($LASTEXITCODE -ne 0) { throw "08_script_pdf failed" }
 Write-Host "เสร็จ: เริ่มอ่านที่ 00_QUICK_GUIDE_กรรมการ.png"

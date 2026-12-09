@@ -17,7 +17,6 @@
 | `03_Results/` | คำตอบ 5 ข้อ: ตารางและกราฟ `Q1–Q5_*`, `Q1-Q5_Results.xlsx`, `results.json` |
 | `04_Dashboard/` | `PhuNuea_Dashboard.html`, คู่มือ 1 หน้า `User_Manual_Infographic.png/.pdf`, ผลทดสอบความเร็ว `evidence/` (ผลทดสอบความเร็ว + ภาพหน้าจอ) |
 | `05_Presentation/` | สไลด์ 10 หน้า `PhuNuea_Presentation.pptx/.pdf`, ภาคผนวกตอบคำถาม `PhuNuea_Appendix_QA.pptx/.pdf` |
-| `06_Speaker_Script/` | สคริปต์พูดฉบับถือพูด `Presentation_Script.pdf` (แยกจากไฟล์นำเสนอ) |
 | `src/` | โค้ด 8 ไฟล์ (01–08) |
 | `raw/` | ข้อมูลต้นฉบับ (ไม่แก้ไข) |
 | `docs/`, `index.html` | สำเนาแดชบอร์ดสำหรับเว็บออนไลน์ (GitHub Pages) |
@@ -36,10 +35,9 @@ pip install -r requirements.txt
 | `src/02_analysis.py` | EDA + ตอบคำถาม 5 ข้อ | `02_Method/eda/`, `03_Results/` |
 | `src/03_build_dashboard.py` | สร้างแดชบอร์ด | `04_Dashboard/`, `docs/` |
 | `src/04_data_dictionary.py` | Data Dictionary + Excel หลักฐาน | `02_Method/`, `03_Results/` |
-| `src/05_slides.py` | สไลด์ + ภาคผนวก + สคริปต์พูด | `05_Presentation/` |
+| `src/05_slides.py` | สไลด์ + ภาคผนวก (มีโน้ตผู้พูดในไฟล์ pptx) | `05_Presentation/` |
 | `src/06_user_manual.py` | คู่มือ 1 หน้า | `04_Dashboard/` |
 | `src/07_quick_guide.py` | Quick Guide กรรมการ | `00_QUICK_GUIDE_กรรมการ.png/.pdf` |
-| `src/08_script_pdf.py` | สคริปต์นำเสนอฉบับถือพูด (ใช้ Edge/Chrome พิมพ์ PDF) | `06_Speaker_Script/Presentation_Script.pdf` |
 
 ## สรุปการทำความสะอาด (รายละเอียดใน `02_Method/cleaning_log.csv`)
 | ปัญหา | แถว | การจัดการ |
