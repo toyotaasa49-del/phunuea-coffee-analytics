@@ -47,3 +47,8 @@ print("dashboard size KB", round(len(html.encode()) / 1024))
 PAGES = ROOT / "docs"; PAGES.mkdir(exist_ok=True)
 (PAGES / "index.html").write_text(html, encoding="utf-8")
 (PAGES / ".nojekyll").write_text("", encoding="utf-8")
+# root redirect: ใช้ได้ทั้งกรณีตั้ง Pages เป็น /(root) หรือ /docs
+(ROOT / "index.html").write_text('<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    '<title>ภูเหนือ Dashboard</title><meta http-equiv="refresh" content="0; url=docs/"><link rel="canonical" href="docs/"></head>'
+    '<body style="font-family:sans-serif;padding:24px">กำลังเปิดแดชบอร์ด… ถ้าไม่ไปอัตโนมัติ <a href="docs/">คลิกที่นี่</a></body></html>', encoding="utf-8")
+(ROOT / ".nojekyll").write_text("", encoding="utf-8")
