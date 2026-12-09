@@ -140,6 +140,47 @@ th{border-bottom:2px solid var(--caramel)}
 #login form{animation:pnPop .4s ease-out both}
 #loading{animation:pnFade .2s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---- Liquid glass + animation กราฟ ---- */
+:root{--glass:rgba(255,255,255,.58);--glass-strong:rgba(255,255,255,.78);--glass-line:rgba(255,255,255,.75);--glass-hi:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass:rgba(32,40,36,.55);--glass-strong:rgba(32,40,36,.82);--glass-line:rgba(255,255,255,.12);--glass-hi:inset 0 1px 0 rgba(255,255,255,.12)}}
+:root[data-theme="dark"]{--glass:rgba(32,40,36,.55);--glass-strong:rgba(32,40,36,.82);--glass-line:rgba(255,255,255,.12);--glass-hi:inset 0 1px 0 rgba(255,255,255,.12)}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 42% at 12% 18%,rgba(47,107,79,.30),transparent 70%),radial-gradient(34% 40% at 88% 12%,rgba(192,122,53,.30),transparent 70%),radial-gradient(40% 46% at 78% 88%,rgba(122,78,45,.22),transparent 70%),radial-gradient(30% 36% at 22% 92%,rgba(74,127,181,.16),transparent 70%);
+  filter:blur(10px);animation:pnDrift 24s ease-in-out infinite alternate}
+@keyframes pnDrift{to{transform:translate3d(2%,-2%,0) scale(1.05)}}
+header{background:var(--glass-strong);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border-bottom:1px solid var(--glass-line);box-shadow:0 8px 30px rgba(43,29,20,.10),var(--glass-hi)}
+.card{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--glass-line);border-radius:18px;box-shadow:0 8px 32px rgba(43,29,20,.10),var(--glass-hi)}
+.card:hover{border-color:var(--glass-line);box-shadow:0 14px 40px rgba(43,29,20,.16),var(--glass-hi);transform:translateY(-2px)}
+.card{transition:box-shadow .3s,transform .3s cubic-bezier(.22,1,.36,1)}
+th{background:var(--glass-strong);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+nav a,button,.filters select,.filters input{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:var(--glass-line);border-radius:12px;box-shadow:var(--glass-hi)}
+nav a.active,button.primary{border-color:transparent;box-shadow:0 4px 14px rgba(47,107,79,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.insight,.qlinks a,.dl a{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--glass-line);border-radius:14px}
+.insight{border-left:4px solid var(--caramel)}
+#login form{background:var(--glass-strong);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.45);border-top:5px solid #C07A35;border-radius:20px}
+#login input{background:var(--glass);border-radius:12px}
+.fig img{border-radius:12px}
+/* กราฟ: แท่งค่อย ๆ โต เส้นค่อย ๆ วาด จุดเด้งขึ้น */
+@keyframes pnGrowX{from{transform:scaleX(0)}to{transform:none}}
+@keyframes pnGrowY{from{transform:scaleY(0)}to{transform:none}}
+@keyframes pnCell{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes pnDraw{from{stroke-dashoffset:3000}to{stroke-dashoffset:0}}
+@keyframes pnDot{0%{opacity:0;transform:scale(0)}70%{transform:scale(1.25)}100%{opacity:1;transform:none}}
+.svgwrap rect[data-tip]{transform-box:fill-box}
+.svgwrap rect[data-tip][rx="3"]{transform-origin:left center;animation:pnGrowX .9s cubic-bezier(.22,1,.36,1) both}
+.svgwrap rect[data-tip][rx="2"]{transform-origin:center bottom;animation:pnGrowY .9s cubic-bezier(.22,1,.36,1) both}
+#q3heat rect[data-tip],#q4lift rect[data-tip]{transform-origin:center;animation:pnCell .7s cubic-bezier(.22,1,.36,1) both}
+.svgwrap polyline:not([stroke-dasharray]){stroke-dasharray:3000;animation:pnDraw 1.6s cubic-bezier(.45,0,.2,1) both}
+.svgwrap circle[data-tip]{transform-box:fill-box;transform-origin:center;animation:pnDot .5s ease-out both;animation-delay:.9s}
+.svgwrap rect[data-tip]:nth-of-type(2){animation-delay:.04s}.svgwrap rect[data-tip]:nth-of-type(3){animation-delay:.08s}
+.svgwrap rect[data-tip]:nth-of-type(4){animation-delay:.12s}.svgwrap rect[data-tip]:nth-of-type(5){animation-delay:.16s}
+.svgwrap rect[data-tip]:nth-of-type(6){animation-delay:.2s}.svgwrap rect[data-tip]:nth-of-type(7){animation-delay:.24s}
+.svgwrap rect[data-tip]:nth-of-type(8){animation-delay:.28s}.svgwrap rect[data-tip]:nth-of-type(9){animation-delay:.32s}
+.svgwrap rect[data-tip]:nth-of-type(n+10){animation-delay:.36s}
+.svgwrap rect[data-tip]:hover,.svgwrap circle[data-tip]:hover{filter:brightness(1.12) drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.svgwrap svg text{animation:pnFade .6s .5s both}
+@media print{body::before{display:none}.card,header,th{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}.svgwrap *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
 @media print{header nav,.filters button,.toolbar,#perfcard,#login,.mobonly{display:none!important}.page{display:block!important;page-break-after:always}body{background:#fff}.card{break-inside:avoid}}
 </style>
 </head>
