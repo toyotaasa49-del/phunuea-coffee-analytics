@@ -1,0 +1,130 @@
+# -*- coding: utf-8 -*-
+"""สคริปต์นำเสนอฉบับพกพา -> 05_Presentation/Presentation_Script.pdf
+อ่านโน้ตพูดจาก PhuNuea_Presentation.pptx, คำถามจาก Presentation_Script.md, ภาพสไลด์จาก PhuNuea_Presentation.pdf
+แล้วพิมพ์เป็น PDF ด้วย Microsoft Edge / Chrome แบบ headless"""
+import base64, html, re, subprocess, sys
+from pathlib import Path
+from pptx import Presentation
+from pptx.util import Inches
+
+ROOT = Path(__file__).resolve().parents[1]; OUT = ROOT / "05_Presentation"
+PPTX, SLIDES_PDF, MD = OUT / "PhuNuea_Presentation.pptx", OUT / "PhuNuea_Presentation.pdf", OUT / "Presentation_Script.md"
+esc = html.escape
+
+# ---- โน้ตพูด + ชื่อสไลด์
+slides = []
+for i, s in enumerate(Presentation(PPTX).slides, 1):
+    lines = s.notes_slide.notes_text_frame.text.split("\n")
+    m = re.match(r"\[(\d+):(\d+)\]\s*(.*)", lines[0])
+    sec = int(m.group(1)) * 60 + int(m.group(2))
+    pts = [l.lstrip("• ").strip() for l in lines[1:] if l.strip()]
+    title = next((sh.text_frame.text for sh in s.shapes if sh.has_text_frame and sh.top == Inches(0.5)), None)
+    if title is None:  # สไลด์ปก: กล่องข้อความแรก = ชื่อเรื่อง
+        title = next(sh.text_frame.text for sh in s.shapes if sh.has_text_frame and sh.text_frame.text.strip())
+    slides.append(dict(n=i, sec=sec, who=m.group(3), pts=pts, title=title.strip()))
+t = 0
+for s in slides:
+    s["start"] = t; t += s["sec"]; s["end"] = t
+TOTAL = t
+mmss = lambda x: f"{x // 60}:{x % 60:02d}"
+
+# ---- ภาพสไลด์
+thumbs = {}
+if SLIDES_PDF.exists():
+    import pymupdf
+    doc = pymupdf.open(SLIDES_PDF)
+    for i, page in enumerate(doc, 1):
+        png = page.get_pixmap(matrix=pymupdf.Matrix(1.1, 1.1)).tobytes("png")
+        thumbs[i] = "data:image/png;base64," + base64.b64encode(png).decode()
+
+# ---- คำถามที่คาดว่าจะถูกถาม
+md = MD.read_text(encoding="utf-8")
+QA = re.findall(r"\*\*ถาม:\*\* (.+?)  \n\*\*ตอบ:\*\* (.+?)  \n_เปิดหลักฐาน: (.+?)_\n", md)
+
+css = """
+@page { size: A4; margin: 12mm 12mm 14mm 12mm; }
+* { box-sizing: border-box; }
+body { font-family: "Leelawadee UI", Tahoma, sans-serif; color: #1F2A24; font-size: 11.5pt; line-height: 1.5; margin: 0; }
+h1 { font-size: 22pt; margin: 0; color: #fff; }
+.cover { background: #2F6B4F; color: #E8F0EA; padding: 14px 18px; border-radius: 8px; }
+.cover p { margin: 4px 0 0; }
+.stats { display: flex; gap: 8px; margin: 12px 0; }
+.stat { flex: 1; background: #E8F0EA; border-radius: 8px; padding: 8px 12px; }
+.stat b { display: block; font-size: 18pt; color: #2F6B4F; }
+.stat span { color: #5F6B64; font-size: 9.5pt; }
+h2 { font-size: 14pt; color: #2F6B4F; margin: 14px 0 6px; }
+.rules { background: #FFF7EC; border-left: 5px solid #C8873A; padding: 8px 14px; border-radius: 6px; }
+.rules ol { margin: 4px 0; padding-left: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+th { background: #2F6B4F; color: #fff; text-align: left; padding: 5px 8px; }
+td { padding: 5px 8px; border-bottom: 1px solid #DDE6E0; vertical-align: top; }
+tr:nth-child(even) td { background: #F5F8F6; }
+td.num { text-align: right; white-space: nowrap; }
+.p1 { color: #2F6B4F; font-weight: bold; } .p2 { color: #C8873A; font-weight: bold; }
+.card { border: 1px solid #C9D6CE; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; break-inside: avoid; }
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.no { background: #2F6B4F; color: #fff; border-radius: 6px; padding: 1px 9px; font-weight: bold; font-size: 12pt; }
+.who { border-radius: 12px; padding: 1px 10px; font-weight: bold; font-size: 10pt; color: #fff; }
+.who.p1b { background: #2F6B4F; } .who.p2b { background: #C8873A; }
+.time { margin-left: auto; font-size: 10pt; color: #5F6B64; white-space: nowrap; }
+.time b { color: #1F2A24; font-size: 11pt; }
+.ttl { font-weight: bold; font-size: 11.5pt; }
+.body { display: flex; gap: 12px; }
+.body img { width: 44%; flex: none; border: 1px solid #DDE6E0; border-radius: 4px; align-self: flex-start; }
+.body ul { margin: 0; padding-left: 18px; font-size: 12pt; }
+.body li { margin-bottom: 4px; }
+.qa { border-left: 5px solid #2F6B4F; background: #F5F8F6; border-radius: 6px; padding: 7px 12px; margin-bottom: 8px; break-inside: avoid; }
+.qa .q { font-weight: bold; }
+.qa .ev { color: #7A4E2D; font-size: 10pt; }
+.pb { break-before: page; }
+.check li { margin-bottom: 4px; }
+"""
+
+who_cls = lambda w: "p1" if "1" in w else "p2"
+h = [f"<!DOCTYPE html><html lang='th'><head><meta charset='utf-8'><style>{css}</style></head><body>"]
+h.append(f"""<div class='cover'><h1>สคริปต์นำเสนอ · ร้านกาแฟภูเหนือ</h1>
+<p>ใช้ถือระหว่างซ้อมและนำเสนอ · 1 สไลด์ = 1 การ์ด (ภาพสไลด์ + คนพูด + เวลา + ข้อพูด)</p></div>
+<div class='stats'><div class='stat'><b>{len(slides)} สไลด์</b><span>ชุดนำเสนอหลัก</span></div>
+<div class='stat'><b>{mmss(TOTAL)} นาที</b><span>เวลาพูดรวม (กรอบ 5–10 นาที)</span></div>
+<div class='stat'><b>2 คน</b><span>สลับกันพูดตามสีในการ์ด</span></div></div>
+<div class='rules'><b>หลักการพูด 3 ข้อ</b><ol>
+<li>สไลด์บอก <b>"ผลคืออะไร"</b> — คนพูดเล่า <b>"ทำไม / วัดอย่างไร / ข้อควรระวัง"</b></li>
+<li>ไม่อ่านตัวเลขบนสไลด์ซ้ำ ให้ชี้แล้วอธิบายเหตุผล</li>
+<li>ดูคอลัมน์ "จบภายใน" เพื่อคุมเวลา ถ้าช้า ให้ตัดข้อสุดท้ายของการ์ดนั้น</li></ol></div>
+<h2>ลำดับและเวลา</h2><table><tr><th>สไลด์</th><th>เรื่อง</th><th>คนพูด</th><th>เวลา</th><th>จบภายใน</th></tr>""")
+for s in slides:
+    h.append(f"<tr><td class='num'>{s['n']}</td><td>{esc(s['title'])}</td><td class='{who_cls(s['who'])}'>{esc(s['who'])}</td>"
+             f"<td class='num'>{mmss(s['sec'])}</td><td class='num'><b>{mmss(s['end'])}</b></td></tr>")
+h.append("</table>")
+
+h.append("<h2 class='pb'>การ์ดพูดทีละสไลด์</h2>")
+for s in slides:
+    img = f"<img src='{thumbs[s['n']]}'>" if s["n"] in thumbs else ""
+    pts = "".join(f"<li>{esc(p)}</li>" for p in s["pts"])
+    h.append(f"""<div class='card'><div class='bar'><span class='no'>{s['n']}</span>
+<span class='who {who_cls(s['who'])}b'>{esc(s['who'])}</span><span class='ttl'>{esc(s['title'])}</span>
+<span class='time'>พูด <b>{mmss(s['sec'])}</b> · จบภายใน <b>{mmss(s['end'])}</b></span></div>
+<div class='body'>{img}<ul>{pts}</ul></div></div>""")
+
+h.append("<h2 class='pb'>คำถามที่กรรมการน่าจะถาม</h2><p style='margin-top:0;color:#5F6B64'>ตอบสั้น 1–2 ประโยค แล้วเปิดหลักฐานในไฟล์ PhuNuea_Appendix_QA (พิมพ์เลขหน้า + Enter ระหว่างสไลด์โชว์)</p>")
+for i, (q, a, w) in enumerate(QA, 1):
+    h.append(f"<div class='qa'><div class='q'>{i}. {esc(q)}</div><div>{esc(a)}</div><div class='ev'>เปิดหลักฐาน: {esc(w)}</div></div>")
+h.append("""<div style='break-inside:avoid'><h2>เช็กลิสต์ก่อนขึ้นนำเสนอ</h2><ul class='check'>
+<li>เปิดแดชบอร์ดออนไลน์และล็อกอินไว้ก่อน (judge / PhuNuea2569) · เตรียมไฟล์ออฟไลน์ไว้สำรอง</li>
+<li>เปิด PhuNuea_Appendix_QA ค้างไว้อีกหน้าต่าง สำหรับช่วงถาม-ตอบ</li>
+<li>เปิดสไลด์แบบ Presenter View เพื่อเห็นโน้ตและเวลา</li>
+<li>เตรียมมือถือที่เปิดแดชบอร์ดไว้ สำหรับโชว์ในสไลด์ 9</li></ul></div></body></html>""")
+
+tmp = OUT / "_script_tmp.html"
+tmp.write_text("\n".join(h), encoding="utf-8")
+browsers = [Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
+            Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
+            Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")]
+exe = next((b for b in browsers if b.exists()), None)
+if exe is None: sys.exit("ไม่พบ Edge/Chrome สำหรับพิมพ์ PDF")
+pdf = OUT / "Presentation_Script.pdf"
+subprocess.run([str(exe), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                f"--print-to-pdf={pdf}", tmp.resolve().as_uri()], check=True, timeout=120,
+               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+tmp.unlink()
+print("ok script pdf", pdf.stat().st_size // 1024, "KB ·", len(slides), "slides ·", len(QA), "Q&A ·", "thumbs" if thumbs else "no thumbs")

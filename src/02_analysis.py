@@ -108,7 +108,7 @@ ax[1].set_ylim(0, mon.net_per_day.max() * 1.15); ax[1].tick_params(axis="x", rot
 ax[1].set_title("เฉลี่ยต่อวัน รายเดือน (ส้ม = เดือนโปรฤดูกาล)"); ax[1].set_ylabel("บาท/วัน")
 for i, y in enumerate(mon.net_per_day): ax[1].text(i, y, f"{y:,.0f}", fontsize=6.5, ha="center", va="bottom")
 save(fig, EDA / "2_3_monthly_trend.png")
-# scatter (jitter) WaitingTime vs Satisfaction + trend  (เกณฑ์ 3.5.2.2.2)
+# scatter (jitter) WaitingTime vs Satisfaction + trend
 rs_ = s.dropna(subset=["WaitingTime", "SatisfactionScore"])
 rng = np.random.default_rng(1)
 fig, ax = plt.subplots(figsize=(7, 4.2))
@@ -424,7 +424,7 @@ print("r", r_p, r_s, sat_le10, sat_gt10, low_le10, low_gt10)
 print(desc.to_string()); print(out.to_string()); print(miss, co, mcar, sep="\n")
 print(loc_dow_avg.round(0).to_string()); print(grp.round(2).to_string()); print(corr_s.to_string()); print(mon.round(0).to_string())
 
-# ======================================================================= เกณฑ์ 3.5.2.4: สรุป Insight 3–5 ข้อ + ข้อจำกัด
+# ======================================================================= สรุป Insight 3–5 ข้อ + ข้อจำกัด
 K = R["kpi"]; q5 = R["q5"]
 best_loc = loc_dow_avg.stack().idxmax(); worst_loc = loc_dow_avg.stack().idxmin()
 ins = f"""# EDA Insights (ข้อมูล v1.0 · 1 ธ.ค. 2568 – 30 พ.ย. 2569 · 365 วัน)

@@ -51,24 +51,24 @@ for i, (a, b) in enumerate(steps):
     if i < 2: t(x + 30.3, 85.6, "›", 16, MUTED, True, "center", "center")
 t(4, 77.0, "บนมือถือ: กดปุ่ม \"⚙ ตัวกรอง\" เพื่อเปิด/ปิดตัวกรอง · ปัดซ้าย–ขวาที่กราฟเพื่อดูเต็ม", 8.5, MUTED)
 
-# ---- 3 เกณฑ์ -> ไฟล์
+# ---- 3 อยากดูอะไร -> เปิดไฟล์ไหน
 y = 72.5
-head(4, y, "3", "เกณฑ์การให้คะแนน → ดูหลักฐานที่ไหน")
-rows = [("3.5.1", "เตรียมข้อมูล (18)", "02_Method/cleaning_log.csv · quality_*.csv · fk/domain_check · 1_2_before_after.png"),
-        ("", "", "01_Data/Sales_cleaned.csv · 02_Method/Data_Dictionary.csv"),
-        ("3.5.2", "สำรวจข้อมูล EDA (18)", "02_Method/eda/ · 02_Method/EDA_Insights.md"),
-        ("3.5.3", "สื่อสารด้วยกราฟ/ตาราง (20)", "03_Results/ (กราฟ+ตาราง ข้อ 1–5) · แดชบอร์ดหน้าข้อ 1–5"),
-        ("3.5.4", "การใช้งาน (6)", "แดชบอร์ด · 04_Dashboard/User_Manual_Infographic.pdf"),
-        ("3.5.5", "ติดตั้งใช้งานจริง (3)", "ลิงก์ออนไลน์ + บัญชีทดสอบด้านบน · ไฟล์สำรองออฟไลน์"),
-        ("3.5.6", "ประสิทธิภาพ (5)", "04_Dashboard/evidence/performance_test.md · ปุ่มทดสอบในแดชบอร์ด"),
-        ("3.5.7", "สไลด์ (20)", "05_Presentation/PhuNuea_Presentation.pptx / .pdf (10 หน้า)"),
-        ("3.5.8", "นำเสนอ + ตอบคำถาม (10)", "05_Presentation/Presentation_Script.md · PhuNuea_Appendix_QA.pptx")]
+head(4, y, "3", "อยากดูอะไร → เปิดไฟล์ไหน")
+rows = [("ข้อมูล", "ทำความสะอาดอย่างไร", "02_Method/cleaning_log.csv (เหตุผลทุกขั้น) · 1_2_before_after.png · reconciliation.csv"),
+        ("", "", "ข้อมูลพร้อมใช้ 01_Data/Sales_cleaned.csv · คำอธิบายตัวแปร 02_Method/Data_Dictionary.csv"),
+        ("สำรวจ", "สถิติ แนวโน้ม ความสัมพันธ์", "02_Method/eda/ · 02_Method/EDA_Insights.md"),
+        ("คำตอบ", "ผลวิเคราะห์ 5 ข้อ", "03_Results/ (ตาราง + กราฟ ข้อ 1–5) · Q1-Q5_Results.xlsx"),
+        ("ระบบ", "แดชบอร์ดและวิธีใช้", "ลิงก์ด้านบน · 04_Dashboard/User_Manual_Infographic.pdf"),
+        ("", "ผลทดสอบความเร็ว", "04_Dashboard/evidence/performance_test.md · ปุ่มทดสอบในแดชบอร์ด"),
+        ("นำเสนอ", "สไลด์", "05_Presentation/PhuNuea_Presentation.pdf (10 หน้า)"),
+        ("", "สคริปต์ + หลักฐานตอบคำถาม", "05_Presentation/Presentation_Script.pdf · PhuNuea_Appendix_QA.pdf"),
+        ("วิธีทำ", "สรุปขั้นตอนทั้งหมด", "02_Method/Method_Report.md · โค้ดทั้งหมดในโฟลเดอร์ src/")]
 y0, rh = 66.8, 3.55
 box(4, y0 - rh * len(rows) - 0.8, 92, rh * len(rows) + 1.6, WHITE, "#C9D6CE")
 for i, (a, b, c) in enumerate(rows):
     yy = y0 - i * rh
     if a and i: ax.plot([5.5, 94.5], [yy + 0.9, yy + 0.9], color="#E1E8E3", lw=0.8)
-    t(6, yy, a, 8.8, ORANGE, True); t(14, yy, b, 8.8, INK, True); t(42, yy, c, 8.0, INK)
+    t(6, yy, a, 8.8, ORANGE, True); t(15, yy, b, 8.8, INK, True); t(41, yy, c, 8.0, INK)
 
 # ---- 4 ตัวเลขตรวจทาน + 5 โฟลเดอร์
 y = 32.5
@@ -83,7 +83,7 @@ for i, (a, b) in enumerate(nums):
 head(51, y, "5", "โฟลเดอร์ (เรียงตามลำดับงาน)")
 tree = [("01_Data", "ข้อมูลที่ทำความสะอาดแล้ว"), ("02_Method", "วิธีทำ + หลักฐานก่อน–หลัง + EDA"),
         ("03_Results", "คำตอบ 5 ข้อ (ตาราง/กราฟ)"), ("04_Dashboard", "แดชบอร์ด + คู่มือ + ผลความเร็ว"),
-        ("05_Presentation", "สไลด์ + สคริปต์ + ภาคผนวก Q&A"), ("src · raw", "โค้ด 7 ไฟล์ · ข้อมูลดิบ (ไม่แก้ไข)")]
+        ("05_Presentation", "สไลด์ + สคริปต์ + ภาคผนวก Q&A"), ("src · raw", "โค้ดทั้งหมด · ข้อมูลดิบ (ไม่แก้ไข)")]
 for i, (a, b) in enumerate(tree):
     yy = 27.2 - i * 3.3
     t(52.5, yy, a, 8.8, GREEN, True); t(70, yy, b, 8.2)

@@ -15,17 +15,18 @@
 
 บนมือถือ: กดปุ่ม "⚙ ตัวกรอง" เพื่อเปิด/ปิดตัวกรอง · ปัดซ้าย–ขวาที่กราฟเพื่อดูเต็ม
 
-## 3. เกณฑ์การให้คะแนน → หลักฐาน
-| เกณฑ์ | หัวข้อ (คะแนน) | ดูที่ |
-|---|---|---|
-| 3.5.1 | เตรียมข้อมูล (18) | `02_Method/cleaning_log.csv`, `quality_*.csv`, `fk_check_before_after.csv`, `domain_check_before_after.csv`, `1_2_before_after.png`, `reconciliation.csv` · ข้อมูลพร้อมใช้ `01_Data/` · `02_Method/Data_Dictionary.csv` |
-| 3.5.2 | สำรวจข้อมูล EDA (18) | `02_Method/eda/`, `02_Method/EDA_Insights.md` |
-| 3.5.3 | สื่อสารด้วยกราฟ/ตาราง (20) | `03_Results/` (ตาราง + กราฟ ข้อ 1–5, `Q1-Q5_Results.xlsx`) · แดชบอร์ดหน้าข้อ 1–5 |
-| 3.5.4 | การใช้งาน (6) | แดชบอร์ด · `04_Dashboard/User_Manual_Infographic.pdf` |
-| 3.5.5 | ติดตั้งใช้งานจริง (3) | ลิงก์ออนไลน์ + บัญชีทดสอบด้านบน · ไฟล์สำรองออฟไลน์ |
-| 3.5.6 | ประสิทธิภาพ (5) | `04_Dashboard/evidence/performance_test.md` · ปุ่มทดสอบในแดชบอร์ด |
-| 3.5.7 | สไลด์ (20) | `05_Presentation/PhuNuea_Presentation.pptx` / `.pdf` (10 หน้า) |
-| 3.5.8 | นำเสนอ + ตอบคำถาม (10) | `05_Presentation/Presentation_Script.md` · `PhuNuea_Appendix_QA.pptx` / `.pdf` |
+## 3. อยากดูอะไร → เปิดไฟล์ไหน
+| เรื่อง | ดูที่ |
+|---|---|
+| ทำความสะอาดข้อมูลอย่างไร | `02_Method/cleaning_log.csv` (เหตุผลทุกขั้น), `1_2_before_after.png`, `reconciliation.csv`, `fk_check_before_after.csv`, `domain_check_before_after.csv` |
+| ข้อมูลพร้อมใช้ + คำอธิบายตัวแปร | `01_Data/Sales_cleaned.csv` (+ .xlsx, ตัวอย่าง 200 แถว), `02_Method/Data_Dictionary.csv` |
+| สถิติ แนวโน้ม ความสัมพันธ์ | `02_Method/eda/`, `02_Method/EDA_Insights.md` |
+| ผลวิเคราะห์ 5 ข้อ | `03_Results/` (ตาราง + กราฟ ข้อ 1–5), `Q1-Q5_Results.xlsx` |
+| แดชบอร์ดและวิธีใช้ | ลิงก์ด้านบน, `04_Dashboard/User_Manual_Infographic.pdf` |
+| ผลทดสอบความเร็ว | `04_Dashboard/evidence/performance_test.md`, ปุ่มทดสอบในแดชบอร์ด |
+| สไลด์ | `05_Presentation/PhuNuea_Presentation.pdf` (10 หน้า) |
+| สคริปต์ + หลักฐานตอบคำถาม | `05_Presentation/Presentation_Script.pdf`, `PhuNuea_Appendix_QA.pdf` |
+| สรุปวิธีทำทั้งหมด | `02_Method/Method_Report.md`, โค้ดใน `src/` |
 
 ## 4. ตัวเลขหลัก (ทั้งปี ไม่กรอง)
 ยอดขายสุทธิ 1,853,799.75 บาท · กำไรขั้นต้น 1,061,710.75 บาท · อัตรากำไรขั้นต้น 57.27% · 18,000 รายการ (ใช้คำนวณการเงิน 17,970 รายการ)

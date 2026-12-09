@@ -218,7 +218,7 @@ assert abs(c.NetSales.sum() - c.groupby("BranchID").NetSales.sum().sum()) < 1e-6
 assert abs((c.GrossSales - c.DiscountAmount - c.NetSales).abs().sum()) < 1e-6
 recon.to_csv(MET / "reconciliation.csv", index=False, encoding="utf-8-sig")
 
-# ---------------------------------------------------------------- เกณฑ์ 3.5.1.1: FK check ก่อน–หลัง (แยกตามชุดที่ใช้จริง)
+# ---------------------------------------------------------------- FK check ก่อน–หลัง (แยกตามชุดที่ใช้จริง)
 fkrows = []
 for stage, df, note in [("before (raw ทั้งหมด)", s_raw, "ข้อมูลดิบ 18,036 แถว"),
                         ("after (ทั้งหมด รวมแถว flag)", s.assign(BranchID=s.BranchID.replace("UNKNOWN", "")), "18,000 แถว คงแถวไว้แต่ติด flag"),
@@ -230,7 +230,7 @@ for stage, df, note in [("before (raw ทั้งหมด)", s_raw, "ข้อ
                        saleid_dup_pct=round(df.SaleID.duplicated().mean() * 100, 3), note=note))
 pd.DataFrame(fkrows).to_csv(MET / "fk_check_before_after.csv", index=False, encoding="utf-8-sig")
 
-# ---------------------------------------------------------------- เกณฑ์ 3.5.1.1/3.5.1.2.3: ตรวจโดเมนค่า ก่อน–หลัง
+# ---------------------------------------------------------------- ตรวจโดเมนค่า ก่อน–หลัง
 def dom(df, stage):
     q = pd.to_numeric(df.Quantity.astype(str).str.extract(r"^(-?\d+)$")[0], errors="coerce")
     w = pd.to_numeric(df.WaitingTime, errors="coerce"); sc = pd.to_numeric(df.SatisfactionScore, errors="coerce")
@@ -254,7 +254,7 @@ FLAGNOTE = {"BranchID": "คงแถวไว้ + is_valid_branch=False → �
 domain["after_handling"] = np.where(domain.stage.eq("after"), domain.field.map(FLAGNOTE).fillna("ผ่าน"), "")
 domain.to_csv(MET / "domain_check_before_after.csv", index=False, encoding="utf-8-sig")
 
-# ---------------------------------------------------------------- เกณฑ์ 3.5.1.2.1: ผลกระทบต่อสถิติ ก่อน–หลัง
+# ---------------------------------------------------------------- ผลกระทบต่อสถิติ ก่อน–หลัง
 q_raw = pd.to_numeric(s_raw.Quantity.str.extract(r"(-?\d+)")[0], errors="coerce")
 imp = []
 for name, b, a in [("Quantity", q_raw, s.Quantity[s.is_valid_qty].astype(float)),
@@ -266,7 +266,7 @@ for name, b, a in [("Quantity", q_raw, s.Quantity[s.is_valid_qty].astype(float))
                         median=v2.median(), sd=round(v2.std(), 3), min=v2.min(), max=v2.max()))
 pd.DataFrame(imp).to_csv(MET / "stats_impact_before_after.csv", index=False, encoding="utf-8-sig")
 
-# ---------------------------------------------------------------- เกณฑ์ 3.5.1.2: กราฟก่อน–หลัง (missing map + boxplot)
+# ---------------------------------------------------------------- กราฟก่อน–หลัง (missing map + boxplot)
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager

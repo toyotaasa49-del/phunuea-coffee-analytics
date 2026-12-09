@@ -10,6 +10,7 @@
 | 5 สไลด์ | src/05_slides.py | → 05_Presentation/PhuNuea_Presentation.pptx (10 หน้า), PhuNuea_Appendix_QA.pptx, Presentation_Script.md |
 | 6 คู่มือ | src/06_user_manual.py | → 04_Dashboard/User_Manual_Infographic.png/.pdf |
 | 7 Quick Guide | src/07_quick_guide.py | → 00_QUICK_GUIDE_กรรมการ.png/.pdf |
+| 8 สคริปต์ PDF | src/08_script_pdf.py | → 05_Presentation/Presentation_Script.pdf |
 
 ตรวจความถูกต้อง: assert ในโค้ด (ผลรวมรายสาขา = ยอดรวม, Gross − Discount = Net, ชั่วโมงขายตรงกับเวลาขาย) และคำนวณตัวเลขหลักซ้ำแบบอิสระจากข้อมูลดิบ ได้ผลตรงกันทุกตัว
 
