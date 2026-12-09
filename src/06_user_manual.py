@@ -90,5 +90,51 @@ for i, l in enumerate(lines):
 ax.text(5, 3.2, "ปัญหาที่พบบ่อย: หน้าว่าง: ตรวจว่าวันที่เริ่ม ≤ วันที่สิ้นสุด หรือกดรีเซ็ตตัวกรอง · ตัวอักษรเพี้ยน: เปิดด้วย Chrome/Edge รุ่นล่าสุด",
         fontsize=8, color=MUT, va="top")
 
-fig.savefig(OUT / "User_Manual_Infographic.png", dpi=150); fig.savefig(OUT / "User_Manual_Infographic.pdf")
+fig.savefig(OUT / "User_Manual_Infographic.png", dpi=150)
+
+# หน้า 2: ภาพหน้าจอจริงของแดชบอร์ด
+from matplotlib.backends.backend_pdf import PdfPages
+import matplotlib.image as mpimg
+EV = OUT / "evidence"
+fig2 = plt.figure(figsize=(8.27, 11.69)); fig2.patch.set_facecolor("white")
+a2 = fig2.add_axes([0, 0, 1, 1]); a2.set_xlim(0, 100); a2.set_ylim(0, 141.4); a2.axis("off")
+a2.add_patch(plt.Rectangle((0, 132), 100, 9.4, fc=G))
+fp = BOLD.copy() if BOLD else font_manager.FontProperties(); fp.set_size(17)
+a2.text(5, 139, "ภาพหน้าจอจริง: หน้าตาแดชบอร์ด", color="white", fontproperties=fp, va="top")
+shots = [("dashboard_login_screenshot.jpg", "1. หน้าเข้าสู่ระบบ",
+          """กรอกชื่อผู้ใช้และรหัสผ่าน
+แล้วกด "เข้าสู่ระบบ"
+
+ปุ่มรูปตาท้ายช่องรหัสผ่าน
+= แสดง/ซ่อนรหัสที่พิมพ์
+ช่วยตรวจว่าพิมพ์ถูกก่อนกด
+
+บัญชีทดสอบอยู่ใน Quick Guide""", 91),
+         ("dashboard_overview_screenshot.jpg", "2. หน้าภาพรวม",
+          """แถวบน: เมนู 9 หน้า + ตัวกรอง
+สาขา · ทำเล · วันที่ · ประเภท · ช่องทาง
+
+ตัวเลขหลัก 7 ตัว
+การ์ดคำตอบ 5 ข้อ (คลิกดูรายละเอียด)
+กราฟยอดขายรายเดือน/รายสาขา
+
+ปุ่มขวาบน: PDF · ออก · โหมดมืด""", 49),
+         ("dashboard_q1_screenshot.jpg", "3. หน้ารายละเอียด (ตัวอย่าง ข้อ 1)",
+          """กล่องสรุป What / So What / Now What
+คำนวณใหม่ตามตัวกรองทุกครั้ง
+
+ชี้ที่แท่งหรือจุดในกราฟ
+เพื่อดูตัวเลขจริง
+
+ตารางท้ายหน้า: คลิกหัวคอลัมน์
+เพื่อเรียง · ปุ่ม CSV เพื่อส่งออก""", 7)]
+for f, h, d, y in shots:
+    im = mpimg.imread(EV / f); w = 50; hh = w * im.shape[0] / im.shape[1] * (8.27 / 11.69) * (141.4 / 100)
+    ax_im = fig2.add_axes([46 / 100, y / 141.4, w / 100, hh / 141.4]); ax_im.imshow(im); ax_im.axis("off")
+    a2.add_patch(FancyBboxPatch((45.4, y - 0.6), w + 1.2, hh + 1.2, boxstyle="round,pad=0,rounding_size=1", fc="none", ec="#D8D2C4", lw=1))
+    hp = BOLD.copy() if BOLD else font_manager.FontProperties(); hp.set_size(12.5)
+    a2.text(5, y + hh, h, color=G, fontproperties=hp, va="top")
+    a2.text(5, y + hh - 5, d, fontsize=9, color=INK, va="top", linespacing=1.55)
+with PdfPages(OUT / "User_Manual_Infographic.pdf") as pdf:
+    pdf.savefig(fig); pdf.savefig(fig2)
 print("ok")

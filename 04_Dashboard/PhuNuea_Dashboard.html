@@ -181,6 +181,18 @@ nav a.active,button.primary{border-color:transparent;box-shadow:0 4px 14px rgba(
 .svgwrap svg text{animation:pnFade .6s .5s both}
 @media print{body::before{display:none}.card,header,th{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}.svgwrap *{animation:none!important}}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
+.pwwrap{position:relative;display:block}.pwwrap input{padding-right:46px!important}.peek{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin-top:2px;width:36px;height:34px;padding:0;border:0!important;background:transparent!important;box-shadow:none!important;font-size:18px;line-height:1;opacity:.6;cursor:pointer}.peek:hover,.peek[aria-pressed="true"]{opacity:1}.peek:focus-visible{outline:2px solid var(--caramel);border-radius:8px}
+/* ---- พื้นหลังเคลื่อนไหว ---- */
+body::before{animation:pnDrift 18s ease-in-out infinite alternate}
+@keyframes pnDrift{0%{transform:translate3d(0,0,0) scale(1) rotate(0)}50%{transform:translate3d(3%,-3%,0) scale(1.08) rotate(4deg)}100%{transform:translate3d(-3%,2%,0) scale(1.04) rotate(-3deg)}}
+body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;opacity:.9;
+  background:radial-gradient(18% 22% at 30% 40%,rgba(192,122,53,.20),transparent 70%),radial-gradient(16% 20% at 70% 60%,rgba(47,107,79,.20),transparent 70%),radial-gradient(14% 18% at 50% 20%,rgba(201,148,112,.18),transparent 70%);
+  filter:blur(18px);animation:pnOrbit 30s linear infinite}
+@keyframes pnOrbit{from{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.12)}to{transform:rotate(360deg) scale(1)}}
+#login{background-size:160% 160%;animation:pnLoginBg 16s ease-in-out infinite alternate}
+@keyframes pnLoginBg{0%{background-position:0% 0%}50%{background-position:100% 40%}100%{background-position:40% 100%}}
+@media print{body::after{display:none}}
+@media (prefers-reduced-motion:reduce){body::after,#login{animation:none!important}}
 @media print{header nav,.filters button,.toolbar,#perfcard,#login,.mobonly{display:none!important}.page{display:block!important;page-break-after:always}body{background:#fff}.card{break-inside:avoid}}
 </style>
 </head>
@@ -189,7 +201,7 @@ nav a.active,button.primary{border-color:transparent;box-shadow:0 4px 14px rgba(
   <h2>☕ ภูเหนือ Dashboard</h2>
   <div class="muted">เข้าสู่ระบบด้วยบัญชีทดสอบสำหรับกรรมการ</div>
   <label>ชื่อผู้ใช้<br><input id="lu" autocapitalize="off" spellcheck="false" required></label>
-  <label>รหัสผ่าน<br><input id="lp" type="password" required></label>
+  <label>รหัสผ่าน<br><span class="pwwrap"><input id="lp" type="password" required><button type="button" id="lpPeek" class="peek" aria-label="แสดงรหัสผ่าน" aria-pressed="false" title="แสดงรหัสผ่าน">👁</button></span></label>
   <div id="loginErr" role="alert"></div>
   <button class="primary" type="submit">เข้าสู่ระบบ</button>
   <div class="hint">บัญชีทดสอบอยู่ใน Quick Guide สำหรับกรรมการ · สิทธิ์: ดูข้อมูล กรอง ค้นหา และส่งออกได้ทุกหน้า (อ่านอย่างเดียว)</div>
@@ -738,6 +750,7 @@ function h8(s){ let h=0x811c9dc5; for(const c of s){ h^=c.codePointAt(0); h=Math
 function authed(){ try{ return sessionStorage.getItem("pn-auth")==="1"; }catch(e){ return window.__pnAuth===true; } }
 function logout(){ try{ sessionStorage.removeItem("pn-auth"); }catch(e){} window.__pnAuth=false; showLogin(); }
 function showLogin(){ const L=document.getElementById("login"); L.style.display="flex"; setTimeout(()=>document.getElementById("lu").focus(),50); }
+(function(){const b=document.getElementById("lpPeek"),i=document.getElementById("lp");if(!b||!i)return;b.addEventListener("click",()=>{const show=i.type==="password";i.type=show?"text":"password";b.setAttribute("aria-pressed",show);b.textContent=show?"🙈":"👁";const t=show?"ซ่อนรหัสผ่าน":"แสดงรหัสผ่าน";b.setAttribute("aria-label",t);b.title=t;i.focus();});document.getElementById("loginForm").addEventListener("submit",()=>{i.type="password";b.textContent="👁";b.setAttribute("aria-pressed","false");});})();
 document.getElementById("loginForm").addEventListener("submit", ev=>{ ev.preventDefault();
   const u=document.getElementById("lu").value.trim().toLowerCase(), p=document.getElementById("lp").value;
   if (u===TEST_USER && h8(p)===TEST_HASH){ try{ sessionStorage.setItem("pn-auth","1"); }catch(e){} window.__pnAuth=true; document.getElementById("login").style.display="none"; document.getElementById("loginErr").textContent=""; }
