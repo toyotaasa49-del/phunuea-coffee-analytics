@@ -116,17 +116,18 @@ bullets(sl, Inches(0.5), Inches(5.2), Inches(12.3), Inches(1.6),
          ("ขอบเขต:", "ข้อมูลสังเคราะห์ 6 สาขา 25 เมนู; กำไรในงานนี้คือกำไรขั้นต้น (ยังไม่หักค่าเช่า ค่าแรง ค่าน้ำไฟ)")], 15)
 
 # ---------------------------------------------------------------- 3 method
-sl = base("วิธีทำงาน: ทำซ้ำได้ด้วยสคริปต์ 5 ขั้น และตรวจตัวเลขก่อน–หลังทุกขั้น", "METHOD")
+sl = base("วิธีทำงาน: ทำซ้ำได้ด้วยสคริปต์ 6 ขั้น (run_all.ps1) และตรวจตัวเลขก่อน–หลังทุกขั้น", "METHOD")
 steps = [("01_clean.py", "ตรวจโครงสร้าง คีย์ ค่าว่าง ข้อมูลซ้ำ\nทำความสะอาด 14 ประเด็น\nสร้างตัวแปร + flag"),
          ("02_analysis.py", "EDA: สถิติ การกระจาย\nแนวโน้ม สหสัมพันธ์ Outlier\nตอบคำถาม 5 ข้อ"),
          ("03_build_dashboard.py", "HTML ไฟล์เดียว ออฟไลน์\nตัวกรอง ค้นหา เรียง\nส่งออก CSV / PDF"),
          ("04_data_dictionary.py", "Data Dictionary 40 ฟิลด์\nรวมหลักฐานเป็น Excel"),
-         ("05_slides.py", "สไลด์ชุดนี้\nดึงตัวเลขจาก results.json")]
+         ("05_slides.py", "สไลด์ชุดนี้\nดึงตัวเลขจาก results.json"),
+         ("06_user_manual.py", "คู่มือ Infographic\n1 หน้า (PNG/PDF)")]
 for i, (n, d) in enumerate(steps):
-    x = Inches(0.5 + i * 2.5)
-    rect(sl, x, Inches(1.7), Inches(2.3), Inches(0.6), GREEN)
-    tb(sl, x, Inches(1.75), Inches(2.3), Inches(0.5), n, 13, True, RGBColor(255, 255, 255), PP_ALIGN.CENTER)
-    tb(sl, x + Inches(0.1), Inches(2.4), Inches(2.1), Inches(1.6), d.split("\n"), 12)
+    x = Inches(0.5 + i * 2.08)
+    rect(sl, x, Inches(1.7), Inches(1.95), Inches(0.6), GREEN)
+    tb(sl, x, Inches(1.75), Inches(1.95), Inches(0.5), n, 11, True, RGBColor(255, 255, 255), PP_ALIGN.CENTER)
+    tb(sl, x + Inches(0.05), Inches(2.4), Inches(1.9), Inches(1.6), d.split("\n"), 11)
 bullets(sl, Inches(0.5), Inches(4.3), Inches(12.3), Inches(2.6), [
     ("สูตร (ตามคู่มือ):", "ยอดขายสุทธิ = Qty×ราคา×(1−ส่วนลด) · ต้นทุน = Qty×ต้นทุน/หน่วย · กำไรขั้นต้น = สุทธิ−ต้นทุน · อัตรากำไร = Σกำไร ÷ Σยอดขายสุทธิ"),
     ("ค่าเฉลี่ยต่อวัน:", "หารด้วยจำนวนวันตามปฏิทิน (365 วัน); เปรียบเทียบวันในสัปดาห์หารด้วยจำนวนวันนั้นจริง (จันทร์ 53 วัน วันอื่น 52 วัน)"),
@@ -299,13 +300,14 @@ tb(sl, Inches(0.5), Inches(5.6), Inches(12.3), Inches(1.2),
    "ลำดับความสำคัญ: เร็วและลงทุนน้อยก่อน (1, 2, 6) → ต้องทดลอง A/B (3, 5) → ต้องเจรจาภายนอก (4) · ทุกข้อวัดผลได้จากแดชบอร์ดชุดเดียวกัน", 14, False, MUTED)
 
 # ---------------------------------------------------------------- 15 dashboard
-sl = base("แดชบอร์ด: ตอบ 5 คำถามได้ภายใน 1–2 คลิก ออฟไลน์ ไฟล์เดียว", "DASHBOARD")
+sl = base("แดชบอร์ด: ตอบ 5 คำถามได้ภายใน 1–2 คลิก ทั้งออนไลน์และออฟไลน์", "DASHBOARD")
 shot = ROOT / "03_Dashboard" / "dashboard_overview_screenshot.jpg"
 if shot.exists():
     pic = img(sl, shot, Inches(0.5), Inches(1.35), h=Inches(4.6)); pic.line.color.rgb = RGBColor(0xC8, 0xC8, 0xC8)
     tb(sl, Inches(0.5), Inches(6.0), Inches(6), Inches(0.3), "ภาพหน้าภาพรวม (KPI + การ์ดคำตอบ 5 ข้อ) จากการเปิดใช้งานจริง", 10, False, MUTED)
 bullets(sl, Inches(6.75), Inches(1.35), Inches(6.2), Inches(3.3), [
-    ("เปิดใช้:", "ดับเบิลคลิก 03_Dashboard/PhuNuea_Dashboard.html (Chrome/Edge) ไม่ต้องติดตั้ง ไม่ต้องใช้อินเทอร์เน็ต"),
+    ("ออนไลน์:", "claude.ai/artifact/3v7rdJh317Md69qAhadkfF"),
+    ("ออฟไลน์ (สำรอง):", "ดับเบิลคลิก 03_Dashboard/PhuNuea_Dashboard.html (Chrome/Edge) ไม่ต้องติดตั้ง"),
     ("นำทาง:", "ภาพรวม → การ์ดคำตอบ (1 คลิก) → หน้ารายละเอียด What/So What/Now What; breadcrumb + ลิงก์กลับภาพรวมทุกหน้า"),
     ("ตัวกรอง:", "สาขา ทำเล ช่วงวันที่ ประเภทสินค้า ช่องทาง + รีเซ็ต; ข้อความสรุปคำนวณใหม่ตามตัวกรอง"),
     ("ค้นหา/เรียง/ส่งออก:", "ค้นหาเมนู/รายการขาย, คลิกหัวตารางเรียง, CSV ทุกตาราง, PDF ผ่านปุ่มพิมพ์"),
